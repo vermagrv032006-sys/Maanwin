@@ -33,7 +33,7 @@ export function HeroAppBadge() {
         <div className="logo-orbit-inner img-shine-overlay">
           <img
             src={MAANWIN_LOGO_SRC}
-            alt="Maanwin official-style logo emblem"
+            alt="Maanwin logo icon"
             width={208}
             height={208}
             decoding="async"

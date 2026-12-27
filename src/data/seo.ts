@@ -1,5 +1,6 @@
 export const SITE_ORIGIN = 'https://maanwin.cv';
 export const SITE_NAME = 'Maanwin';
+export const SITE_LOGO_URL = `${SITE_ORIGIN}/assets/aistudio/maanwin-768x768_ba6b2425.jpeg`;
 export const LAST_MODIFIED = '2026-12-26';
 
 export interface BreadcrumbItem {
@@ -12,6 +13,7 @@ export interface PageSeo {
   title: string;
   description: string;
   ogType: 'website' | 'article';
+  robots?: string;
   breadcrumbs: BreadcrumbItem[];
   changefreq: 'weekly' | 'monthly' | 'yearly';
   priority: string;
@@ -21,45 +23,64 @@ export interface PageSeo {
 
 export const FAQ_SCHEMA_ITEMS = [
   {
-    question: 'What is Maanwin Game?',
+    question: 'What is Maanwin and Maanwin Game?',
     answer:
-      'Maanwin (also searched as Maan Win) refers to a mobile-first online gaming platform category featuring quick-play formats such as WinGo color prediction, K3, 5D, Aviator crash rounds, Plinko, Limbo, Slots, Poker, and Fishing mini-games.',
+      'Maanwin (also searched as Maan Win or Maan Win Game) refers to mobile-first online gaming categories featuring quick-play formats such as WinGo color prediction, K3, 5D, Aviator crash rounds, Plinko, Limbo, Slots, Poker, Fishing, and Sports.',
   },
   {
-    question: 'What game categories are included in Maan Win?',
+    question: 'What game categories are included in Maanwin?',
     answer:
-      'Commonly listed categories include WinGo (30Sec, 1Min, 3Min, 5Min), K3 and 5D draw formats, Aviator, Slots & Casino games, Plinko & Limbo, Poker & Card Games, Fishing, and Sports-themed hubs.',
+      'Commonly listed Maanwin game categories include WinGo (30Sec, 1Min, 3Min, 5Min), K3 and 5D draw formats, Aviator, Chicken Road 2, Slots & Casino, Plinko & Limbo, Poker & Card Games, Fishing, and Sports-themed lobbies.',
   },
   {
-    question: 'How does the Wingo color and number chart work?',
+    question: 'How does the WinGo color and number chart work?',
     answer:
-      'Standard Wingo charts map single digits 0–9 to three colors: Green corresponds to 1, 3, 7, and 9; Red corresponds to 2, 4, 6, and 8; and Violet corresponds to 0 and 5.',
+      'Standard WinGo charts map digits 0 through 9 to three colors: Green corresponds to 1, 3, 7, and 9; Red corresponds to 2, 4, 6, and 8; and Violet corresponds to 0 and 5.',
   },
   {
-    question: 'Why do search results show Maan Win 22, Maan Win 38, or Maan Win 55?',
+    question: 'How do Maanwin login and registration workflows work?',
     answer:
-      'Numbered variations like Maan Win 22 login, Maan Win 38 download, or Maan Win 55 often appear from mirror pages, referral links, or search autocomplete terms. Always inspect the domain name and HTTPS certificate before entering personal details on external sites.',
+      'On external gaming portals, registration typically asks for a mobile number, a unique password (8–15 characters), and confirmation, while Maanwin login uses those saved credentials. Always check the domain name first and never share OTP codes.',
+  },
+  {
+    question: 'What should I verify when clicking a Maanwin link?',
+    answer:
+      'Numbered variations such as Maan Win 22, Maan Win 38, or Maan Win 55 often appear across mirror sites and search autocomplete. Inspect every character of the URL, confirm HTTPS, and avoid entering passwords on unfamiliar domains.',
   },
   {
     question: 'What should I check before installing a Maanwin APK on Android?',
     answer:
-      'External APK files bypass app store screening. Verify the source domain, review requested permissions (avoid apps asking for SMS, contacts, or accessibility access), scan the file first, and turn off "Install from Unknown Sources" afterward.',
+      'External APK files bypass standard app store checks. Review requested permissions carefully (decline SMS inbox, contacts, or accessibility access), scan the file with a security tool, and turn off "Install from Unknown Sources" afterward.',
   },
   {
-    question: 'Does this website handle Maanwin login, deposits, or withdrawals?',
+    question: 'How do Maanwin deposit and withdrawal menus typically work?',
     answer:
-      'No. This website is strictly informational and does not host account login, registration, APK files, wallet balances, deposits, or withdrawal processing. Never enter passwords or OTP codes on unfamiliar pages.',
+      'Deposit screens generally display preset amounts alongside options such as UPI-QR, Paytm, USDT, or ARPay, while Maanwin withdrawal screens require binding a bank account or payout address first. Always read minimum limits and turnover terms.',
+  },
+  {
+    question: 'Does maanwin.cv host login, deposit, withdrawal, or APK downloads?',
+    answer:
+      'No. maanwin.cv is strictly an informational reference site. We do not collect login credentials, OTP codes, bank account numbers, or payments, and we do not host APK installers.',
   },
   {
     question: 'Are bonuses or winnings guaranteed on prediction games?',
     answer:
-      'No. Quick-result games like WinGo, K3, and Aviator depend on chance and carry financial risk. Always read full terms and wagering conditions on any external platform and play responsibly.',
+      'No. Quick-result formats such as WinGo, K3, and Aviator depend on chance and involve financial risk. Always read full terms and practice responsible spending limits.',
   },
   {
-    question: 'What if I forget a password on a gaming platform?',
+    question: 'What should I do if a password is forgotten on an external site?',
     answer:
-      'Use only the Forgot Password recovery flow on the original verified website where you registered. Avoid creating duplicate accounts or paying third-party chat accounts for account recovery.',
+      'Use only the official Forgot Password option on the verified portal where you originally registered. Avoid duplicate accounts and never pay third-party chat accounts for manual recovery.',
   },
+];
+
+export const GAME_CATEGORY_SCHEMA_ITEMS = [
+  { name: 'WinGo & Colour Prediction (30Sec, 1Min, 3Min, 5Min)', url: `${SITE_ORIGIN}/features` },
+  { name: 'Slots & Casino Games', url: `${SITE_ORIGIN}/features` },
+  { name: 'Plinko & Limbo', url: `${SITE_ORIGIN}/features` },
+  { name: 'Poker & Card Games', url: `${SITE_ORIGIN}/features` },
+  { name: 'Aviator & Crash Games', url: `${SITE_ORIGIN}/features` },
+  { name: 'K3 & 5D Lottery Draws', url: `${SITE_ORIGIN}/features` },
 ];
 
 export const PAGE_SEO: Record<string, PageSeo> = {
@@ -67,22 +88,23 @@ export const PAGE_SEO: Record<string, PageSeo> = {
     path: '/',
     title: 'Maanwin – Maanwin Game Hub, WinGo, Login, App & Details',
     description:
-      'Maanwin and Maanwin Game complete visual overview: WinGo color chart, Maanwin App, Register, Login, Deposit, Withdraw, Refer & Earn, and Gift Code.',
+      'Maanwin and Maanwin Game complete visual overview: WinGo color chart, Maanwin APK checks, Register, Login, Deposit, Withdrawal, and Gift Code info.',
     ogType: 'website',
     breadcrumbs: [{ name: 'Home', path: '/' }],
     changefreq: 'weekly',
     priority: '1.0',
     schemaType: 'WebPage',
+    faqItems: FAQ_SCHEMA_ITEMS,
   },
   '/guide': {
     path: '/guide',
-    title: 'Maanwin Platform Steps – Registration, Login & APK Info',
+    title: 'Maanwin Login, Register, APK, Deposit & Withdrawal Info',
     description:
-      'Step-by-step overview of Maanwin registration, login flow, Android APK installation checks, wallet deposit & withdrawal steps, and safety tips.',
+      'Step-by-step Maanwin overview covering Maanwin login, register, link verification, APK safety checks, deposit and withdrawal menus, and checklists.',
     ogType: 'article',
     breadcrumbs: [
       { name: 'Home', path: '/' },
-      { name: 'Platform Steps', path: '/guide' },
+      { name: 'Maanwin Steps', path: '/guide' },
     ],
     changefreq: 'weekly',
     priority: '0.9',
@@ -90,13 +112,13 @@ export const PAGE_SEO: Record<string, PageSeo> = {
   },
   '/features': {
     path: '/features',
-    title: 'Maanwin Game Categories & Features – WinGo, Slots & More',
+    title: 'Maanwin Game Categories – WinGo, K3, Aviator & Slots',
     description:
-      'Browse Maanwin game categories including WinGo color prediction, K3, 5D, Aviator, Slots, Plinko, Limbo, Poker, and browser vs APK comparison.',
+      'Explore Maanwin game categories including WinGo, K3, 5D, Aviator, Slots, Plinko, Limbo, and Poker, plus the WinGo color chart and APK comparison.',
     ogType: 'article',
     breadcrumbs: [
       { name: 'Home', path: '/' },
-      { name: 'Features', path: '/features' },
+      { name: 'Maanwin Games', path: '/features' },
     ],
     changefreq: 'monthly',
     priority: '0.85',
@@ -104,9 +126,9 @@ export const PAGE_SEO: Record<string, PageSeo> = {
   },
   '/faq': {
     path: '/faq',
-    title: 'Maanwin FAQ – Login, APK, Wingo Chart & Safety Answers',
+    title: 'Maanwin FAQ – Login, Register, APK, Deposit & Safety',
     description:
-      'Quick answers to common Maanwin questions about WinGo color charts, Maanwin login, APK checks, Maan Win 22 and 38 variants, and responsible play.',
+      'Get clear answers to Maanwin FAQs covering Maanwin login, register, APK checks, deposit and withdrawal basics, WinGo chart, and link verification.',
     ogType: 'website',
     breadcrumbs: [
       { name: 'Home', path: '/' },
@@ -119,9 +141,9 @@ export const PAGE_SEO: Record<string, PageSeo> = {
   },
   '/about': {
     path: '/about',
-    title: 'About Maan Win Info – Editorial Standards & Overview',
+    title: 'About Maanwin – Editorial Standards & Site Overview',
     description:
-      'Learn about how we organize Maan Win game details, safety checklists, and platform information with clear editorial accuracy.',
+      'Learn how Maanwin organizes clear visual references for Maanwin game formats, WinGo color charts, safety checklists, and responsible gaming notices.',
     ogType: 'website',
     breadcrumbs: [
       { name: 'Home', path: '/' },
@@ -133,9 +155,9 @@ export const PAGE_SEO: Record<string, PageSeo> = {
   },
   '/contact': {
     path: '/contact',
-    title: 'Contact Us – Maan Win Info & Content Corrections',
+    title: 'Contact Maanwin – Corrections & General Inquiries',
     description:
-      'Send feedback, report outdated Maan Win information, or request topic updates through our contact page.',
+      'Contact the Maanwin site team to report outdated details, suggest content corrections, or send general inquiries regarding published reference pages.',
     ogType: 'website',
     breadcrumbs: [
       { name: 'Home', path: '/' },
@@ -147,9 +169,9 @@ export const PAGE_SEO: Record<string, PageSeo> = {
   },
   '/privacy-policy': {
     path: '/privacy-policy',
-    title: 'Privacy Policy – Maan Win Info Data Practices',
+    title: 'Privacy Policy – Maanwin Data & Cookie Practices',
     description:
-      'Read how this site handles minimal technical logs, browser-side form validation, cookies, and external links.',
+      'Read the Maanwin privacy policy explaining minimal technical logs, browser-side form validation, localStorage rating data, and third-party site notices.',
     ogType: 'website',
     breadcrumbs: [
       { name: 'Home', path: '/' },
@@ -161,9 +183,9 @@ export const PAGE_SEO: Record<string, PageSeo> = {
   },
   '/disclaimer': {
     path: '/disclaimer',
-    title: 'Disclaimer – Maan Win Info Notice & Affiliation Terms',
+    title: 'Disclaimer – Maanwin Non-Affiliation & Risk Notice',
     description:
-      'Read important notices regarding third-party trademarks, non-affiliation with maanwin.game, financial risk, and responsible gaming awareness.',
+      'Read the Maanwin disclaimer clarifying non-affiliation with maanwin.game, no login or payment services, financial risk notices, and 18+ awareness.',
     ogType: 'website',
     breadcrumbs: [
       { name: 'Home', path: '/' },
@@ -173,6 +195,18 @@ export const PAGE_SEO: Record<string, PageSeo> = {
     priority: '0.45',
     schemaType: 'WebPage',
   },
+};
+
+export const NOT_FOUND_SEO: PageSeo = {
+  path: '/404',
+  title: 'Page Not Found – Maanwin',
+  description: 'The requested page could not be found on maanwin.cv. Return to the Maanwin homepage or explore key sections.',
+  ogType: 'website',
+  robots: 'noindex, follow',
+  breadcrumbs: [{ name: 'Home', path: '/' }],
+  changefreq: 'yearly',
+  priority: '0.0',
+  schemaType: 'WebPage',
 };
 
 export function getCanonicalUrl(path: string): string {
@@ -193,15 +227,20 @@ export function buildStructuredData(seo: PageSeo): Record<string, unknown> {
       url: `${SITE_ORIGIN}/`,
       name: SITE_NAME,
       description:
-        'Overview of Maan Win game categories, app specs, Wingo color chart, login workflow, and responsible gaming tips.',
+        'Visual overview of Maanwin and Maanwin Game categories, WinGo color chart, APK checks, login workflow, and responsible gaming tips.',
       inLanguage: 'en',
     },
     {
       '@type': 'Organization',
       '@id': `${SITE_ORIGIN}/#organization`,
-      name: 'Maan Win Info',
+      name: SITE_NAME,
       url: `${SITE_ORIGIN}/`,
-      logo: `${SITE_ORIGIN}/favicon.svg`,
+      logo: {
+        '@type': 'ImageObject',
+        url: SITE_LOGO_URL,
+        width: 768,
+        height: 768,
+      },
     },
     {
       '@type': 'BreadcrumbList',
@@ -224,10 +263,57 @@ export function buildStructuredData(seo: PageSeo): Record<string, unknown> {
       url: canonical,
       datePublished: LAST_MODIFIED,
       dateModified: LAST_MODIFIED,
-      author: { '@type': 'Organization', name: 'Maan Win Info' },
+      author: { '@id': `${SITE_ORIGIN}/#organization` },
       publisher: { '@id': `${SITE_ORIGIN}/#organization` },
       mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
     });
+    if (seo.path === '/guide') {
+      graph.push({
+        '@type': 'HowTo',
+        '@id': `${canonical}#howto`,
+        name: 'How to Verify a Maanwin Link, Login Screen & Android APK Safely',
+        description:
+          'Practical steps for checking a Maanwin link, protecting login credentials, reviewing Android APK permissions, and checking wallet limits.',
+        step: [
+          {
+            '@type': 'HowToStep',
+            position: 1,
+            name: 'Verify the exact domain spelling',
+            text: 'Inspect every character in the address bar and watch for numbered mirror clones such as Maan Win 22, 38, or 55.',
+          },
+          {
+            '@type': 'HowToStep',
+            position: 2,
+            name: 'Use a unique password and guard OTP codes',
+            text: 'Avoid reusing banking, UPI, or email passwords and never share SMS verification codes with anyone.',
+          },
+          {
+            '@type': 'HowToStep',
+            position: 3,
+            name: 'Audit Android APK permissions',
+            text: 'Decline SMS inbox, contacts, or accessibility access and disable Install from Unknown Sources after review.',
+          },
+          {
+            '@type': 'HowToStep',
+            position: 4,
+            name: 'Check deposit and withdrawal limits',
+            text: 'Review minimum/maximum limits, wagering terms, and bank account or IFSC details carefully before transacting on any external portal.',
+          },
+        ],
+      });
+    } else if (seo.path === '/features') {
+      graph.push({
+        '@type': 'ItemList',
+        '@id': `${canonical}#categories`,
+        name: 'Maanwin Game Categories',
+        itemListElement: GAME_CATEGORY_SCHEMA_ITEMS.map((item, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          name: item.name,
+          url: item.url,
+        })),
+      });
+    }
   } else if (seo.schemaType === 'FAQPage' && seo.faqItems?.length) {
     graph.push({
       '@type': 'FAQPage',
@@ -245,6 +331,7 @@ export function buildStructuredData(seo: PageSeo): Record<string, unknown> {
       name: seo.title,
       description: seo.description,
       url: canonical,
+      isPartOf: { '@id': `${SITE_ORIGIN}/#website` },
     });
   } else if (seo.schemaType === 'ContactPage') {
     graph.push({
@@ -253,6 +340,7 @@ export function buildStructuredData(seo: PageSeo): Record<string, unknown> {
       name: seo.title,
       description: seo.description,
       url: canonical,
+      isPartOf: { '@id': `${SITE_ORIGIN}/#website` },
     });
   } else {
     graph.push({
@@ -261,7 +349,42 @@ export function buildStructuredData(seo: PageSeo): Record<string, unknown> {
       name: seo.title,
       description: seo.description,
       url: canonical,
+      isPartOf: { '@id': `${SITE_ORIGIN}/#website` },
+      ...(seo.path === '/'
+        ? {
+            primaryImageOfPage: {
+              '@type': 'ImageObject',
+              url: SITE_LOGO_URL,
+              width: 768,
+              height: 768,
+            },
+          }
+        : {}),
     });
+    if (seo.path === '/') {
+      graph.push({
+        '@type': 'ItemList',
+        '@id': `${canonical}#categories`,
+        name: 'Maanwin Game Categories',
+        itemListElement: GAME_CATEGORY_SCHEMA_ITEMS.map((item, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          name: item.name,
+          url: item.url,
+        })),
+      });
+      if (seo.faqItems?.length) {
+        graph.push({
+          '@type': 'FAQPage',
+          '@id': `${canonical}#faq`,
+          mainEntity: seo.faqItems.map((item) => ({
+            '@type': 'Question',
+            name: item.question,
+            acceptedAnswer: { '@type': 'Answer', text: item.answer },
+          })),
+        });
+      }
+    }
   }
 
   return {

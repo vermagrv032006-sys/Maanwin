@@ -4,17 +4,21 @@ import { ArrowRight, ChevronDown, ChevronUp, List, Star } from 'lucide-react';
 import { CategoryIconBadge, HeroAppBadge } from '../components/Graphics';
 import { ImageLightbox, ScreenshotCard } from '../components/ImageLightbox';
 import {
+  AGENT_SALARY_TIERS,
   DEPOSIT_STEPS,
   GAME_CATEGORIES,
   HOME_TOC,
   HOW_TO_PLAY_STEPS,
+  LINK_CHECK_POINTS,
   MAANWIN_ASSETS,
   PLATFORM_SPECS,
   REGISTER_STEPS,
   RESPONSIBLE_GAMING_RULES,
+  WALLET_LIMITS_COMPARISON,
   WINGO_COLOR_CHART,
   WITHDRAW_STEPS,
 } from '../data/content';
+import { FAQ_SCHEMA_ITEMS } from '../data/seo';
 
 function SectionOrangeBar({ id, title }: { id?: string; title: string }) {
   return (
@@ -36,12 +40,14 @@ const QUICK_JUMP_ITEMS = [
   { label: 'Withdraw', href: '#withdraw' },
   { label: 'Refer & Earn', href: '#refer-earn' },
   { label: 'Gift Code', href: '#gift-code' },
+  { label: 'FAQ', href: '#faq-section' },
 ];
 
 const RATING_STORAGE_KEY = 'maanwin_page_rating';
 
 export function HomePage() {
   const [tocOpen, setTocOpen] = useState(true);
+  const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
   const [rating, setRating] = useState<number>(0);
   const [hoverRating, setHoverRating] = useState<number>(0);
   const [lightboxImage, setLightboxImage] = useState<{
@@ -437,6 +443,41 @@ export function HomePage() {
               </div>
             ))}
           </div>
+
+          <div className="overflow-x-auto rounded-lg border border-gray-200 shadow-sm">
+            <table className="w-full min-w-[540px] border-collapse text-left text-sm">
+              <thead>
+                <tr className="bg-[#0F172A] text-[#FF9F1C]">
+                  <th scope="col" className="px-4 py-3 font-display font-bold">Wallet Action</th>
+                  <th scope="col" className="border-l border-white/10 px-4 py-3 font-display font-bold">
+                    Limits Shown (Reference)
+                  </th>
+                  <th scope="col" className="border-l border-white/10 px-4 py-3 font-display font-bold">
+                    Methods Shown
+                  </th>
+                  <th scope="col" className="border-l border-white/10 px-4 py-3 font-display font-bold">
+                    Notes
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-gray-200 bg-white text-gray-700">
+                {WALLET_LIMITS_COMPARISON.map((row) => (
+                  <tr key={row.action} className="align-top hover:bg-[#FFF7ED]/50">
+                    <td className="px-4 py-3 font-bold text-[#0F172A]">{row.action}</td>
+                    <td className="border-l border-gray-200 px-4 py-3 font-mono text-xs sm:text-sm tabular-nums text-[#FF7A00] font-semibold">
+                      {row.limitsShown}
+                    </td>
+                    <td className="border-l border-gray-200 px-4 py-3">{row.methodsShown}</td>
+                    <td className="border-l border-gray-200 px-4 py-3 text-gray-600">{row.note}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="text-xs text-gray-500">
+            Figures above reflect only what is visible in the reference screenshots and may change on
+            external platforms. Always verify live terms before transacting.
+          </p>
         </section>
 
         {/* 9. Withdraw & Add Bank Account */}
@@ -523,6 +564,44 @@ export function HomePage() {
               />
             </div>
           </div>
+
+          <div className="space-y-2.5">
+            <h3 className="font-display text-lg font-bold text-[#0F172A]">
+              Agent Daily Salary Reference Table
+            </h3>
+            <div className="overflow-x-auto rounded-lg border border-gray-200 shadow-sm">
+              <table className="w-full min-w-[420px] border-collapse text-center text-sm">
+                <thead>
+                  <tr className="bg-[#0F172A] text-[#FF9F1C]">
+                    <th scope="col" className="px-4 py-3 font-display font-bold">Team Members</th>
+                    <th scope="col" className="border-l border-white/10 px-4 py-3 font-display font-bold">
+                      Minimum Team Deposit
+                    </th>
+                    <th scope="col" className="border-l border-white/10 px-4 py-3 font-display font-bold">
+                      Daily Salary Shown
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-gray-200 bg-white text-gray-800">
+                  {AGENT_SALARY_TIERS.map((tier) => (
+                    <tr key={tier.teamMembers} className="hover:bg-[#FFF7ED]/60">
+                      <td className="px-4 py-2.5 font-semibold tabular-nums">{tier.teamMembers}</td>
+                      <td className="border-l border-gray-200 px-4 py-2.5 font-mono tabular-nums">
+                        {tier.minTeamDeposit}
+                      </td>
+                      <td className="border-l border-gray-200 px-4 py-2.5 font-mono font-bold text-[#FF7A00] tabular-nums">
+                        {tier.dailySalary}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="text-xs text-gray-500">
+              Transcribed from the promotional Agent Daily Salary graphic above for reference only.
+              External referral payouts are never guaranteed and depend on live operator rules.
+            </p>
+          </div>
         </section>
 
         {/* 11. Gift Code Redemption */}
@@ -575,7 +654,39 @@ export function HomePage() {
           </div>
         </section>
 
-        {/* 12. Responsible Gaming */}
+        {/* 12. Maanwin Link Safety Check */}
+        <section id="link-safety" className="scroll-mt-24 space-y-5">
+          <SectionOrangeBar title="Checking a Maanwin Link Safely" />
+          <div className="rounded-xl border border-gray-200 bg-[#F8F9FB] p-5 sm:p-6 space-y-3">
+            <p className="text-sm leading-relaxed text-gray-700 sm:text-base">
+              Search results for <strong className="text-[#111827]">maanwin link</strong> often mix
+              lookalike mirror domains and numbered clones. Follow these quick checks before opening
+              any external portal:
+            </p>
+            <ul className="space-y-2 text-sm text-gray-700">
+              {LINK_CHECK_POINTS.map((point) => (
+                <li key={point} className="flex gap-2.5">
+                  <span
+                    className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[#FF7A00]"
+                    aria-hidden="true"
+                  />
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
+            <div className="pt-2">
+              <Link
+                to="/guide#link-check"
+                className="inline-flex min-h-[42px] items-center gap-2 rounded-lg bg-[#0F172A] px-5 py-2 text-sm font-bold text-[#FF9F1C] transition-colors hover:bg-[#1E293B]"
+              >
+                <span>Open Full Maanwin Link &amp; APK Checklist</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        {/* 13. Responsible Gaming */}
         <section id="responsible-gaming" className="scroll-mt-24 space-y-5">
           <SectionOrangeBar title="Responsible Gaming on Maanwin" />
           <div className="space-y-3">
@@ -595,15 +706,83 @@ export function HomePage() {
           </div>
         </section>
 
+        {/* 14. On-Page Maanwin FAQ */}
+        <section id="faq-section" className="scroll-mt-24 space-y-5">
+          <SectionOrangeBar title="Frequently Asked Questions (Maanwin FAQ)" />
+          <div className="space-y-3">
+            {FAQ_SCHEMA_ITEMS.map((item, idx) => {
+              const isOpen = openFaqIndex === idx;
+              const panelId = `home-faq-panel-${idx}`;
+              const btnId = `home-faq-btn-${idx}`;
+              return (
+                <div
+                  key={item.question}
+                  className="overflow-hidden rounded-lg border border-gray-200 bg-white shadow-xs"
+                >
+                  <h3>
+                    <button
+                      id={btnId}
+                      type="button"
+                      aria-expanded={isOpen}
+                      aria-controls={panelId}
+                      onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
+                      className={`flex w-full min-h-[50px] items-center justify-between gap-4 px-5 py-3 text-left font-display text-sm font-bold transition-colors sm:text-base ${
+                        isOpen
+                          ? 'bg-[#0F172A] text-[#FF9F1C]'
+                          : 'bg-white text-[#0F172A] hover:bg-[#FFF7ED]'
+                      }`}
+                    >
+                      <span>{item.question}</span>
+                      <ChevronDown
+                        className={`h-5 w-5 shrink-0 transition-transform duration-150 ${
+                          isOpen ? 'rotate-180 text-[#FF9F1C]' : 'text-gray-500'
+                        }`}
+                        aria-hidden="true"
+                      />
+                    </button>
+                  </h3>
+                  {isOpen && (
+                    <div
+                      id={panelId}
+                      role="region"
+                      aria-labelledby={btnId}
+                      className="px-5 py-4 text-sm leading-relaxed text-gray-700"
+                    >
+                      {item.answer}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
         {/* Conclusion & Rating */}
         <section id="conclusion" className="scroll-mt-24 space-y-5">
           <SectionOrangeBar title="Conclusion" />
           <p className="text-sm leading-relaxed text-gray-700 sm:text-base">
-            This complete visual overview brings together Maanwin Game Hub screenshots, Download
-            App instructions, Register &amp; Login steps, How to Play WinGo with its color chart,
-            Deposit &amp; Withdraw layouts, Refer &amp; Earn, Agent Salary, and Gift Code details.
-            Always check local laws, inspect URLs carefully, and set strict limits when using any
-            online gaming platform.
+            This complete visual overview brings together{' '}
+            <Link to="/features" className="font-semibold text-[#FF7A00] hover:underline">
+              Maanwin Game categories
+            </Link>
+            ,{' '}
+            <Link to="/guide" className="font-semibold text-[#FF7A00] hover:underline">
+              Maanwin login, register, APK, deposit, and withdrawal steps
+            </Link>
+            , How to Play WinGo with its color chart, Refer &amp; Earn, Agent Salary, and Gift
+            Code details. Visit our{' '}
+            <Link to="/faq" className="font-semibold text-[#FF7A00] hover:underline">
+              Maanwin FAQ
+            </Link>{' '}
+            for quick answers, or check{' '}
+            <Link to="/about" className="font-semibold text-[#FF7A00] hover:underline">
+              About Us
+            </Link>{' '}
+            and{' '}
+            <Link to="/disclaimer" className="font-semibold text-[#FF7A00] hover:underline">
+              Disclaimer
+            </Link>{' '}
+            before using any external platform.
           </p>
 
           <div className="rounded-xl border border-gray-200 bg-[#F8F9FB] px-6 py-7 text-center">

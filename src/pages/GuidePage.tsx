@@ -109,28 +109,28 @@ export function GuidePage() {
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           <ScreenshotCard
             src={MAANWIN_ASSETS.deposit}
-            alt="Maanwin Deposit screen reference"
+            alt="Maanwin deposit screen showing Cash Balance, preset amounts, UPI-QR, Paytm, USDT, and ARPay"
             caption="Deposit"
             objectFit="contain"
             onZoom={setLightboxImage}
           />
           <ScreenshotCard
             src={MAANWIN_ASSETS.paymentQr}
-            alt="Maanwin QR payment reference"
+            alt="Maanwin QR payment and UTR transaction reference submission step sample"
             caption="QR & UTR Step"
             objectFit="contain"
             onZoom={setLightboxImage}
           />
           <ScreenshotCard
             src={MAANWIN_ASSETS.addBank}
-            alt="Maanwin Add Bank Account reference"
+            alt="Maanwin add bank account modal showing bank selector, name, account number, and IFSC fields"
             caption="Add Bank"
             objectFit="contain"
             onZoom={setLightboxImage}
           />
           <ScreenshotCard
             src={MAANWIN_ASSETS.withdraw}
-            alt="Maanwin Withdraw screen reference"
+            alt="Maanwin withdrawal screen showing BankCard, UPI, USDT, ARPay options and daily withdrawal limit"
             caption="Withdraw"
             objectFit="contain"
             onZoom={setLightboxImage}
@@ -143,6 +143,36 @@ export function GuidePage() {
               <p className="mt-1.5 text-sm leading-relaxed text-gray-700">{step.description}</p>
             </div>
           ))}
+        </div>
+      </section>
+
+      {/* Maanwin Link Verification */}
+      <section id="link-check" className="scroll-mt-24 space-y-4">
+        <h2 className="rounded-lg bg-[#0F172A] px-5 py-3 font-display text-xl font-bold text-[#FF9F1C]">
+          Checking a Maanwin Link Safely
+        </h2>
+        <div className="rounded-xl border border-gray-200 bg-[#F8F9FB] p-5 space-y-2.5 text-sm leading-relaxed text-gray-700">
+          <p>
+            Search queries for <strong className="text-gray-900">maanwin link</strong> often
+            surface mirror domains containing numbers such as 22, 38, or 55 or unfamiliar domain
+            extensions. Always inspect every character in the browser address bar before opening
+            external pages or entering personal information.
+          </p>
+          <p>
+            Read our{' '}
+            <Link to="/faq" className="font-semibold text-[#FF7A00] hover:underline">
+              Maanwin FAQ
+            </Link>{' '}
+            for common questions about mirror URLs,{' '}
+            <Link to="/features" className="font-semibold text-[#FF7A00] hover:underline">
+              Maanwin game categories
+            </Link>
+            , and our{' '}
+            <Link to="/disclaimer" className="font-semibold text-[#FF7A00] hover:underline">
+              Disclaimer
+            </Link>{' '}
+            regarding non-affiliation.
+          </p>
         </div>
       </section>
 

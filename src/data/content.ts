@@ -84,7 +84,56 @@ export const HOME_TOC: TocItem[] = [
   { number: '0.9', label: 'Withdraw & Add Bank Account', target: '#withdraw' },
   { number: '0.10', label: 'Refer & Earn Link & Agent Salary', target: '#refer-earn' },
   { number: '0.11', label: 'Gift Code Redemption', target: '#gift-code' },
-  { number: '0.12', label: 'Responsible Gaming & Rating', target: '#responsible-gaming' },
+  { number: '0.12', label: 'Checking a Maanwin Link Safely', target: '#link-safety' },
+  { number: '0.13', label: 'Responsible Gaming & Safety', target: '#responsible-gaming' },
+  { number: '0.14', label: 'Maanwin FAQ (Quick Answers)', target: '#faq-section' },
+];
+
+export interface WalletLimitRow {
+  action: string;
+  limitsShown: string;
+  methodsShown: string;
+  note: string;
+}
+
+export const WALLET_LIMITS_COMPARISON: WalletLimitRow[] = [
+  {
+    action: 'Deposit',
+    limitsShown: 'Min ₹100 · Max ₹50,000',
+    methodsShown: 'UPI-QR, Innate UPI-QR, PayTM, USDT, ARPay',
+    note: 'Presets from ₹100 to ₹5,000 shown in reference screenshot',
+  },
+  {
+    action: 'Withdrawal',
+    limitsShown: 'Min ₹1,000 · Max ₹1,000,000',
+    methodsShown: 'BankCard, UPI, USDT, ARPay',
+    note: 'Daily limit: 3 · Estimated arrival note: about 24 hours',
+  },
+];
+
+export interface AgentSalaryTier {
+  teamMembers: string;
+  minTeamDeposit: string;
+  dailySalary: string;
+}
+
+export const AGENT_SALARY_TIERS: AgentSalaryTier[] = [
+  { teamMembers: '10', minTeamDeposit: '₹5,000', dailySalary: '₹600' },
+  { teamMembers: '25', minTeamDeposit: '₹10,000', dailySalary: '₹1,300' },
+  { teamMembers: '40', minTeamDeposit: '₹20,000', dailySalary: '₹2,500' },
+  { teamMembers: '60', minTeamDeposit: '₹35,000', dailySalary: '₹4,000' },
+  { teamMembers: '80', minTeamDeposit: '₹60,000', dailySalary: '₹6,000' },
+  { teamMembers: '100', minTeamDeposit: '₹80,000', dailySalary: '₹8,000' },
+  { teamMembers: '150', minTeamDeposit: '₹1,30,000', dailySalary: '₹13,000' },
+  { teamMembers: '200', minTeamDeposit: '₹2,20,000', dailySalary: '₹20,000' },
+  { teamMembers: '500', minTeamDeposit: '₹5,00,000', dailySalary: '₹50,000' },
+];
+
+export const LINK_CHECK_POINTS = [
+  'Check every character in the address bar before typing a mobile number or password.',
+  'Be cautious with numbered mirror names such as Maan Win 22, Maan Win 38, or Maan Win 55 in search results or chat forwards.',
+  'Confirm HTTPS is active and never pay third-party chat groups for "working links" or VIP gift codes.',
+  'Remember that maanwin.cv is strictly an informational reference site and does not host login or payment forms.',
 ];
 
 export const GAME_CATEGORIES: GameCategoryCard[] = [

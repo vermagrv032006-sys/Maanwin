@@ -59,21 +59,21 @@ export function FeaturesPage() {
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
           <ScreenshotCard
             src={MAANWIN_ASSETS.hubLottery}
-            alt="Maanwin Lottery hub screenshot"
+            alt="Maanwin game hub showing WinGo, K3, 5D, and lottery category tiles"
             caption="Lottery & WinGo Hub"
             objectFit="contain"
             onZoom={setLightboxImage}
           />
           <ScreenshotCard
             src={MAANWIN_ASSETS.hubFeatured}
-            alt="Maanwin Featured Games screenshot"
+            alt="Maanwin featured games lobby displaying Aviator, Chicken Road 2, Plinko, Slots, and Fishing"
             caption="Featured Games Hub"
             objectFit="contain"
             onZoom={setLightboxImage}
           />
           <ScreenshotCard
             src={MAANWIN_ASSETS.wingoGame}
-            alt="Maanwin WinGo 30sec gameplay screenshot"
+            alt="Maanwin WinGo 30sec color prediction screen with Green, Violet, Red options and number grid 0 to 9"
             caption="WinGo 30sec Screen"
             objectFit="contain"
             onZoom={setLightboxImage}

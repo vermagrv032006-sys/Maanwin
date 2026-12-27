@@ -31,9 +31,14 @@ export function Layout({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     setMobileMenuOpen(false);
-    if (!hash) {
-      window.scrollTo({ top: 0, behavior: 'auto' });
+    if (hash) {
+      const targetId = hash.replace(/^#/, '');
+      const timer = window.setTimeout(() => {
+        document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth' });
+      }, 60);
+      return () => window.clearTimeout(timer);
     }
+    window.scrollTo({ top: 0, behavior: 'auto' });
   }, [pathname, hash]);
 
   return (
@@ -80,12 +85,12 @@ export function Layout({ children }: { children: ReactNode }) {
                 {item.label}
               </NavLink>
             ))}
-            <a
-              href="/#responsible-gaming"
+            <Link
+              to="/#responsible-gaming"
               className="relative py-2 text-white whitespace-nowrap shrink-0 transition-colors duration-150 hover:text-[#FF9F1C]"
             >
               Responsible Gaming
-            </a>
+            </Link>
           </nav>
 
           <button
@@ -121,13 +126,13 @@ export function Layout({ children }: { children: ReactNode }) {
                   {item.label}
                 </NavLink>
               ))}
-              <a
-                href="/#responsible-gaming"
+              <Link
+                to="/#responsible-gaming"
                 onClick={() => setMobileMenuOpen(false)}
                 className="flex min-h-[44px] items-center border-b border-white/8 text-sm font-semibold text-gray-100 hover:text-[#FF9F1C]"
               >
                 Responsible Gaming
-              </a>
+              </Link>
               {MOBILE_EXTRA_LINKS.map((item) => (
                 <NavLink
                   key={item.to}
@@ -176,9 +181,9 @@ export function Layout({ children }: { children: ReactNode }) {
               <ul className="space-y-2 text-sm">
                 <li><Link to="/features" className="hover:text-[#FF9F1C]">Maanwin Games &amp; Categories</Link></li>
                 <li><Link to="/guide" className="hover:text-[#FF9F1C]">Register, Login &amp; APK</Link></li>
-                <li><a href="/#how-to-play" className="hover:text-[#FF9F1C]">How to Play WinGo</a></li>
-                <li><a href="/#deposit" className="hover:text-[#FF9F1C]">Deposit &amp; Withdraw</a></li>
-                <li><a href="/#gift-code" className="hover:text-[#FF9F1C]">Gift Code</a></li>
+                <li><Link to="/#how-to-play" className="hover:text-[#FF9F1C]">How to Play WinGo</Link></li>
+                <li><Link to="/#deposit" className="hover:text-[#FF9F1C]">Deposit &amp; Withdraw</Link></li>
+                <li><Link to="/#gift-code" className="hover:text-[#FF9F1C]">Gift Code</Link></li>
               </ul>
             </div>
 
