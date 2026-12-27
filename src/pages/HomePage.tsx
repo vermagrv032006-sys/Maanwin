@@ -85,7 +85,7 @@ export function HomePage() {
         {/* 1. Hero Opening: Maanwin first, then Maanwin Game */}
         <section id="overview" className="scroll-mt-24 space-y-6">
           <h1 className="font-display text-3xl font-bold tracking-tight text-[#111827] sm:text-4xl">
-            Maanwin – Maanwin Game
+            Maanwin – Maanwin Game 2027
           </h1>
 
           <div className="space-y-4 text-sm leading-relaxed text-gray-800 sm:text-[15.5px]">

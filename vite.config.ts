@@ -94,10 +94,10 @@ const HOME_SSG_EXTRA_HTML = `
 
 const HOME_SSG_META: RouteSeoMeta = {
   route: '/',
-  title: 'Maanwin – Maanwin Game Hub, WinGo, Login, App & Details',
+  title: 'Maanwin – Maanwin Game 2027: WinGo Color Prediction & App',
   description:
-    'Maanwin and Maanwin Game complete visual overview: WinGo color chart, Maanwin APK checks, Register, Login, Deposit, Withdrawal, and Gift Code info.',
-  h1: 'Maanwin – Maanwin Game',
+    'Maanwin & Maanwin Game 2027 overview: WinGo color prediction chart, K3, Aviator, Maanwin login, register, APK checks, deposit, withdrawal & gift codes.',
+  h1: 'Maanwin – Maanwin Game 2027',
   intro:
     'Maanwin brings together popular Maanwin Game categories including WinGo, K3, 5D, Aviator, Plinko, Slots, Poker, Fishing, and Sports, alongside Register, Maanwin Login, Maanwin App download, Deposit, Withdraw, Gift Codes, and Refer & Earn.',
   sections: [

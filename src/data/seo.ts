@@ -86,9 +86,9 @@ export const GAME_CATEGORY_SCHEMA_ITEMS = [
 export const PAGE_SEO: Record<string, PageSeo> = {
   '/': {
     path: '/',
-    title: 'Maanwin – Maanwin Game Hub, WinGo, Login, App & Details',
+    title: 'Maanwin – Maanwin Game 2027: WinGo Color Prediction & App',
     description:
-      'Maanwin and Maanwin Game complete visual overview: WinGo color chart, Maanwin APK checks, Register, Login, Deposit, Withdrawal, and Gift Code info.',
+      'Maanwin & Maanwin Game 2027 overview: WinGo color prediction chart, K3, Aviator, Maanwin login, register, APK checks, deposit, withdrawal & gift codes.',
     ogType: 'website',
     breadcrumbs: [{ name: 'Home', path: '/' }],
     changefreq: 'weekly',
