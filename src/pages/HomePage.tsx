@@ -1,0 +1,654 @@
+import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { ArrowRight, ChevronDown, ChevronUp, List, Star } from 'lucide-react';
+import { CategoryIconBadge, HeroAppBadge } from '../components/Graphics';
+import { ImageLightbox, ScreenshotCard } from '../components/ImageLightbox';
+import {
+  DEPOSIT_STEPS,
+  GAME_CATEGORIES,
+  HOME_TOC,
+  HOW_TO_PLAY_STEPS,
+  MAANWIN_ASSETS,
+  PLATFORM_SPECS,
+  REGISTER_STEPS,
+  RESPONSIBLE_GAMING_RULES,
+  WINGO_COLOR_CHART,
+  WITHDRAW_STEPS,
+} from '../data/content';
+
+function SectionOrangeBar({ id, title }: { id?: string; title: string }) {
+  return (
+    <h2
+      id={id}
+      className="scroll-mt-24 rounded-lg bg-[#FF7A00] px-5 py-3 text-center font-display text-xl font-extrabold text-white shadow-sm sm:text-2xl"
+    >
+      {title}
+    </h2>
+  );
+}
+
+const QUICK_JUMP_ITEMS = [
+  { label: 'Games Hub', href: '#games-hub' },
+  { label: 'Download App', href: '#download-app' },
+  { label: 'Register & Login', href: '#register-login' },
+  { label: 'How to Play', href: '#how-to-play' },
+  { label: 'Deposit', href: '#deposit' },
+  { label: 'Withdraw', href: '#withdraw' },
+  { label: 'Refer & Earn', href: '#refer-earn' },
+  { label: 'Gift Code', href: '#gift-code' },
+];
+
+const RATING_STORAGE_KEY = 'maanwin_page_rating';
+
+export function HomePage() {
+  const [tocOpen, setTocOpen] = useState(true);
+  const [rating, setRating] = useState<number>(0);
+  const [hoverRating, setHoverRating] = useState<number>(0);
+  const [lightboxImage, setLightboxImage] = useState<{
+    src: string;
+    alt: string;
+    caption?: string;
+  } | null>(null);
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem(RATING_STORAGE_KEY);
+      if (saved) {
+        const parsed = Number(saved);
+        if (parsed >= 1 && parsed <= 5) setRating(parsed);
+      }
+    } catch {
+      // Ignore restricted storage errors
+    }
+  }, []);
+
+  const handleRate = (value: number) => {
+    setRating(value);
+    try {
+      localStorage.setItem(RATING_STORAGE_KEY, String(value));
+    } catch {
+      // Ignore storage write errors
+    }
+  };
+
+  return (
+    <div className="bg-white">
+      <ImageLightbox image={lightboxImage} onClose={() => setLightboxImage(null)} />
+
+      <div className="mx-auto max-w-[1060px] px-4 py-8 sm:px-6 lg:px-8 lg:py-10 space-y-14">
+        {/* 1. Hero Opening: Maanwin first, then Maanwin Game */}
+        <section id="overview" className="scroll-mt-24 space-y-6">
+          <h1 className="font-display text-3xl font-bold tracking-tight text-[#111827] sm:text-4xl">
+            Maanwin – Maanwin Game
+          </h1>
+
+          <div className="space-y-4 text-sm leading-relaxed text-gray-800 sm:text-[15.5px]">
+            <p>
+              <strong className="font-bold text-[#FF7A00]">Maanwin</strong> brings together popular{' '}
+              <strong className="font-bold text-[#FF7A00]">Maanwin Game</strong> categories
+              including{' '}
+              <strong className="font-semibold text-[#111827]">
+                WinGo, K3, 5D, Aviator, Plinko, Slots, Poker, Fishing, and Sports
+              </strong>
+              , built for fast mobile-first browsing and gameplay awareness.
+            </p>
+            <p>
+              Find complete <strong className="font-bold text-[#FF7A00]">Maanwin</strong> details
+              on one page—covering <strong className="font-semibold text-[#111827]">Register</strong>,{' '}
+              <strong className="font-bold text-[#FF7A00]">Maanwin Login</strong>,{' '}
+              <strong className="font-semibold text-[#111827]">
+                Maanwin App download, How to Play WinGo, Deposit, Withdraw, Gift Codes, and Refer
+                &amp; Earn
+              </strong>
+              .
+            </p>
+          </div>
+
+          {/* Signature dark-navy-to-orange gradient banner bar */}
+          <div className="rounded-xl bg-gradient-to-r from-[#0B1220] via-[#4A2206] to-[#FF7A00] px-5 py-4 text-center font-display text-xl font-extrabold text-white shadow-md sm:text-2xl">
+            Maanwin · Maanwin Game
+          </div>
+
+          <div className="flex flex-col items-center gap-5 pt-2">
+            <HeroAppBadge />
+            <button
+              type="button"
+              onClick={() => {}}
+              className="register-cta-sheen relative inline-flex min-h-[52px] min-w-[230px] items-center justify-center overflow-hidden rounded-xl bg-gradient-to-r from-[#FF6B00] via-[#FF8C1A] to-[#FF6B00] px-9 py-3 font-display text-lg font-extrabold tracking-wide text-white shadow-[0_12px_28px_rgba(255,122,0,0.42)] transition-transform duration-150 hover:scale-[1.03] hover:shadow-[0_14px_34px_rgba(255,122,0,0.55)] active:scale-[0.98] whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              <span className="relative z-10">Register Now</span>
+            </button>
+            <div className="flex flex-wrap items-center justify-center gap-2.5">
+              {QUICK_JUMP_ITEMS.map((item) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  className="inline-flex min-h-[38px] items-center justify-center rounded-lg border border-gray-300 bg-[#F8F9FB] px-3.5 py-1.5 text-xs font-bold text-[#0F172A] transition-colors hover:border-[#FF7A00] hover:bg-[#FF7A00] hover:text-white whitespace-nowrap shrink-0"
+                >
+                  {item.label}
+                </a>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 2. Feature / Details Table */}
+        <section id="details-table" className="scroll-mt-24">
+          <div className="overflow-x-auto rounded-lg border border-gray-200 shadow-sm">
+            <table className="w-full min-w-[420px] border-collapse text-left text-sm">
+              <thead>
+                <tr className="bg-[#0F172A] text-[#FF9F1C]">
+                  <th
+                    scope="col"
+                    className="w-1/2 px-5 py-3.5 text-center font-display text-sm font-bold"
+                  >
+                    Feature
+                  </th>
+                  <th
+                    scope="col"
+                    className="w-1/2 border-l border-white/10 px-5 py-3.5 text-center font-display text-sm font-bold"
+                  >
+                    Details
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-gray-200 bg-white">
+                {PLATFORM_SPECS.map((row) => (
+                  <tr key={row.feature} className="transition-colors hover:bg-[#FFF7ED]/60">
+                    <td className="px-5 py-3 text-center font-semibold text-gray-800">
+                      {row.feature}
+                    </td>
+                    <td className="border-l border-gray-200 px-5 py-3 text-center text-gray-700">
+                      {row.details}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        {/* Collapsible Table of Contents */}
+        <section
+          aria-label="Table of Contents"
+          className="max-w-md rounded-lg border border-gray-300 bg-[#F9FAFB] p-4 shadow-xs"
+        >
+          <button
+            type="button"
+            onClick={() => setTocOpen((prev) => !prev)}
+            aria-expanded={tocOpen}
+            className="flex w-full items-center justify-between gap-3 text-left font-display text-base font-bold text-[#0F172A]"
+          >
+            <span className="inline-flex items-center gap-2">
+              <List className="h-4 w-4 text-[#FF7A00]" aria-hidden="true" />
+              <span>Table of Contents</span>
+            </span>
+            {tocOpen ? (
+              <ChevronUp className="h-4 w-4 text-gray-600" aria-hidden="true" />
+            ) : (
+              <ChevronDown className="h-4 w-4 text-gray-600" aria-hidden="true" />
+            )}
+          </button>
+
+          {tocOpen && (
+            <ol className="mt-3 space-y-1.5 border-t border-gray-200 pt-3 text-sm">
+              {HOME_TOC.map((item) => (
+                <li key={item.number}>
+                  <a
+                    href={item.target}
+                    className="flex items-baseline gap-2 text-gray-700 transition-colors hover:text-[#FF7A00] hover:underline"
+                  >
+                    <span className="font-mono text-xs font-semibold text-[#FF7A00] tabular-nums">
+                      {item.number}.
+                    </span>
+                    <span>{item.label}</span>
+                  </a>
+                </li>
+              ))}
+            </ol>
+          )}
+        </section>
+
+        {/* 3. Games Hub Screenshots (2 tall hub visuals) */}
+        <section id="games-hub" className="scroll-mt-24 space-y-6">
+          <SectionOrangeBar title="Maanwin Games Hub" />
+          <p className="mx-auto max-w-2xl text-center text-sm leading-relaxed text-gray-700 sm:text-base">
+            Tap either screenshot below to zoom in and explore how Maanwin organizes Featured
+            titles, WinGo, Aviator, Chicken Road 2, Lottery, Slots, Crash, Fishing, Casino, Poker,
+            and Sports categories.
+          </p>
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 max-w-3xl mx-auto">
+            <ScreenshotCard
+              src={MAANWIN_ASSETS.hubLottery}
+              alt="Maanwin Your Games hub showing WinGo 30sec, Spribe Aviator, Chicken Road 2, and Lottery grid"
+              caption="Your Games Hub — Lottery & WinGo"
+              objectFit="contain"
+              maxWidthClass="max-w-[320px]"
+              onZoom={setLightboxImage}
+            />
+            <ScreenshotCard
+              src={MAANWIN_ASSETS.hubFeatured}
+              alt="Maanwin Featured Games hub showing Aviator, Cricket, Money Coming, Fortune Gems, Go Rush, and Limbo"
+              caption="Your Games Hub — Featured Games"
+              objectFit="contain"
+              maxWidthClass="max-w-[320px]"
+              onZoom={setLightboxImage}
+            />
+          </div>
+        </section>
+
+        {/* 4. Download & Install Maanwin App */}
+        <section id="download-app" className="scroll-mt-24 space-y-6">
+          <SectionOrangeBar title="Download & Install Maanwin App" />
+          <p className="text-sm leading-relaxed text-gray-700 sm:text-base">
+            Visual overview of the 4-step Android APK installation process commonly shown for the{' '}
+            <strong className="text-gray-900">Maanwin App</strong>. Always verify the source domain,
+            check app permissions before installing, and switch off &ldquo;Install unknown
+            apps&rdquo; in Android settings right afterward.
+          </p>
+          <ScreenshotCard
+            src={MAANWIN_ASSETS.downloadBanner}
+            alt="Download and Install Maanwin App 4-step Android APK banner"
+            caption="4-Step Maanwin Android APK Download & Install Overview"
+            objectFit="contain"
+            maxWidthClass="max-w-4xl"
+            onZoom={setLightboxImage}
+          />
+          <div className="text-center">
+            <Link
+              to="/guide"
+              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-[#FF7A00] px-6 py-2.5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#E66600]"
+            >
+              <span>Read Full APK Safety Checklist</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+        </section>
+
+        {/* 5. Game Categories on Maanwin */}
+        <section id="game-categories" className="scroll-mt-24 space-y-6">
+          <SectionOrangeBar title="Game Categories on Maanwin" />
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {GAME_CATEGORIES.map((category) => (
+              <article
+                key={category.id}
+                className="flex flex-col justify-between overflow-hidden rounded-xl border-t-4 border-[#FF7A00] bg-[#0F172A] p-6 text-center text-white shadow-md"
+              >
+                <div className="space-y-3">
+                  <CategoryIconBadge iconKey={category.iconKey} color={category.color} />
+                  <h3 className="font-display text-lg font-bold text-white">{category.title}</h3>
+                  <p className="text-xs font-medium text-[#FF9F1C]">{category.subtitle}</p>
+                  <p className="text-sm leading-relaxed text-gray-300">{category.description}</p>
+                </div>
+                <div className="mt-6">
+                  <Link
+                    to="/features"
+                    className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-lg bg-[#FF7A00] px-5 py-2 text-sm font-bold text-white transition-colors hover:bg-[#E66600]"
+                  >
+                    <span>Explore</span>
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* 6. Register & Login Section */}
+        <section id="register-login" className="scroll-mt-24 space-y-6">
+          <SectionOrangeBar title="Maanwin Register & Login Steps" />
+          <p className="text-sm leading-relaxed text-gray-700 sm:text-base">
+            These reference screenshots illustrate the typical{' '}
+            <strong className="text-gray-900">Maanwin Register</strong> and{' '}
+            <strong className="text-gray-900">Maanwin Login</strong> screens. We do not host live
+            account forms here—never enter real passwords or OTP codes on untrusted domains.
+          </p>
+
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 max-w-3xl mx-auto">
+            <ScreenshotCard
+              src={MAANWIN_ASSETS.register}
+              alt="Maanwin Register screen reference showing mobile number, password, and invite code fields"
+              caption="Maanwin Register Screen (Reference)"
+              objectFit="contain"
+              maxWidthClass="max-w-[300px]"
+              onZoom={setLightboxImage}
+            />
+            <ScreenshotCard
+              src={MAANWIN_ASSETS.login}
+              alt="Maanwin Login screen reference showing mobile number, password, and Forgot Password option"
+              caption="Maanwin Login Screen (Reference)"
+              objectFit="contain"
+              maxWidthClass="max-w-[300px]"
+              onZoom={setLightboxImage}
+            />
+          </div>
+
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            {REGISTER_STEPS.map((step) => (
+              <div
+                key={step.number}
+                className="rounded-xl border border-gray-200 bg-white p-5 shadow-xs"
+              >
+                <h3 className="font-display text-base font-bold text-[#FF7A00]">
+                  {step.number}. {step.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-gray-700">{step.description}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* 7. How to Play WinGo Game + Color Chart */}
+        <section id="how-to-play" className="scroll-mt-24 space-y-6">
+          <SectionOrangeBar title="How to Play WinGo Game" />
+          <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
+            <div className="lg:col-span-5">
+              <ScreenshotCard
+                src={MAANWIN_ASSETS.wingoGame}
+                alt="Maanwin WinGo 30sec game screen showing timers, Green Violet Red buttons, digits 0 to 9, and Big Small options"
+                caption="WinGo 30sec Interface (Reference)"
+                objectFit="contain"
+                maxWidthClass="max-w-[320px]"
+                onZoom={setLightboxImage}
+              />
+            </div>
+
+            <div className="lg:col-span-7 space-y-6">
+              <div className="space-y-3">
+                {HOW_TO_PLAY_STEPS.map((step) => (
+                  <div
+                    key={step.number}
+                    className="rounded-xl border border-gray-200 bg-[#F8F9FB] p-4"
+                  >
+                    <h3 className="font-display text-base font-bold text-[#FF7A00]">
+                      {step.number}. {step.title}
+                    </h3>
+                    <p className="mt-1 text-sm leading-relaxed text-gray-700">{step.description}</p>
+                  </div>
+                ))}
+              </div>
+
+              <div className="space-y-3">
+                <h3 className="font-display text-lg font-bold text-[#0F172A]">
+                  WinGo Colour &amp; Number Chart
+                </h3>
+                {WINGO_COLOR_CHART.map((row) => (
+                  <div
+                    key={row.colorName}
+                    className="flex flex-col gap-1.5 rounded-xl border border-gray-200 bg-white p-4 shadow-xs sm:flex-row sm:items-center sm:justify-between"
+                  >
+                    <div className="flex items-center gap-3">
+                      <span
+                        className={`h-4 w-4 shrink-0 rounded-full ${row.dotClass}`}
+                        aria-hidden="true"
+                      />
+                      <span className="font-display text-base font-bold text-[#0F172A]">
+                        {row.colorName}:{' '}
+                        <span className="font-mono text-[#FF7A00] tabular-nums">{row.numbers}</span>
+                      </span>
+                    </div>
+                    <p className="text-xs text-gray-600">{row.summary}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 8. Deposit Section */}
+        <section id="deposit" className="scroll-mt-24 space-y-6">
+          <SectionOrangeBar title="Maanwin Deposit Overview" />
+          <p className="text-sm leading-relaxed text-gray-700 sm:text-base">
+            Illustrative screenshots showing the{' '}
+            <strong className="text-gray-900">Deposit</strong> screen and QR/UTR payment reference
+            step. This informational page does not process payments or display live payment QR
+            codes for transactions.
+          </p>
+
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 max-w-3xl mx-auto">
+            <ScreenshotCard
+              src={MAANWIN_ASSETS.deposit}
+              alt="Maanwin Deposit screen reference showing Cash Balance, preset deposit amounts, and UPI-QR, Paytm, USDT, and ARPay options"
+              caption="Deposit Screen (Reference)"
+              objectFit="contain"
+              maxWidthClass="max-w-[300px]"
+              onZoom={setLightboxImage}
+            />
+            <ScreenshotCard
+              src={MAANWIN_ASSETS.paymentQr}
+              alt="QR payment and UTR reference submission step screen example"
+              caption="QR & UTR Reference Step (Sample)"
+              objectFit="contain"
+              maxWidthClass="max-w-[300px]"
+              onZoom={setLightboxImage}
+            />
+          </div>
+
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            {DEPOSIT_STEPS.map((step) => (
+              <div
+                key={step.number}
+                className="rounded-xl border border-gray-200 bg-white p-5 shadow-xs"
+              >
+                <h3 className="font-display text-base font-bold text-[#FF7A00]">
+                  {step.number}. {step.title}
+                </h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-gray-700">{step.description}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* 9. Withdraw & Add Bank Account */}
+        <section id="withdraw" className="scroll-mt-24 space-y-6">
+          <SectionOrangeBar title="Maanwin Withdraw & Bank Account Binding" />
+          <p className="text-sm leading-relaxed text-gray-700 sm:text-base">
+            Reference overview of how <strong className="text-gray-900">Add Bank Account</strong>{' '}
+            and <strong className="text-gray-900">Withdraw</strong> screens are structured across
+            BankCard, UPI, USDT, and ARPay options.
+          </p>
+
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 max-w-3xl mx-auto">
+            <ScreenshotCard
+              src={MAANWIN_ASSETS.addBank}
+              alt="Maanwin Add a bank account number modal reference showing bank selection, recipient name, account number, and IFSC fields"
+              caption="Add Bank Account Screen (Reference)"
+              objectFit="contain"
+              maxWidthClass="max-w-[300px]"
+              onZoom={setLightboxImage}
+            />
+            <ScreenshotCard
+              src={MAANWIN_ASSETS.withdraw}
+              alt="Maanwin Withdrawal screen reference showing withdrawal limits, BankCard, UPI, USDT, and ARPay payment methods"
+              caption="Withdrawal Screen (Reference)"
+              objectFit="contain"
+              maxWidthClass="max-w-[300px]"
+              onZoom={setLightboxImage}
+            />
+          </div>
+
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            {WITHDRAW_STEPS.map((step) => (
+              <div
+                key={step.number}
+                className="rounded-xl border border-gray-200 bg-[#F8F9FB] p-5"
+              >
+                <h3 className="font-display text-base font-bold text-[#FF7A00]">
+                  {step.number}. {step.title}
+                </h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-gray-700">{step.description}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* 10. Refer & Earn + Agent Daily Salary System */}
+        <section id="refer-earn" className="scroll-mt-24 space-y-6">
+          <SectionOrangeBar title="Maanwin Refer & Earn and Agent Salary" />
+          <p className="text-sm leading-relaxed text-gray-700 sm:text-base">
+            Overview of the <strong className="text-gray-900">Refer Link</strong>, commission
+            dashboard, and promotional Agent Daily Salary graphic. Always review actual platform
+            terms, qualifying deposit criteria, and local rules before participating in any
+            referral program.
+          </p>
+
+          <ScreenshotCard
+            src={MAANWIN_ASSETS.referBanner}
+            alt="Maanwin Refer and Earn share link banner"
+            caption="Refer & Earn — Share Link Banner"
+            objectFit="contain"
+            maxWidthClass="max-w-4xl"
+            onZoom={setLightboxImage}
+          />
+
+          <div className="grid grid-cols-1 items-start gap-6 md:grid-cols-12">
+            <div className="md:col-span-5">
+              <ScreenshotCard
+                src={MAANWIN_ASSETS.referScreen}
+                alt="Maanwin Earn dashboard screenshot showing direct invitees, team invitees, and invite code overview"
+                caption="Earn & Invitees Overview (Reference)"
+                objectFit="contain"
+                maxWidthClass="max-w-[300px]"
+                onZoom={setLightboxImage}
+              />
+            </div>
+            <div className="md:col-span-7">
+              <ScreenshotCard
+                src={MAANWIN_ASSETS.agentSalary}
+                alt="Maanwin Agent Daily Salary System promotional table graphic"
+                caption="Agent Daily Salary Graphic (Promotional Reference)"
+                objectFit="contain"
+                maxWidthClass="max-w-lg"
+                onZoom={setLightboxImage}
+              />
+            </div>
+          </div>
+        </section>
+
+        {/* 11. Gift Code Redemption */}
+        <section id="gift-code" className="scroll-mt-24 space-y-6">
+          <SectionOrangeBar title="Maanwin Gift Code Redemption" />
+          <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-12">
+            <div className="md:col-span-5">
+              <ScreenshotCard
+                src={MAANWIN_ASSETS.giftCode}
+                alt="Maanwin Reward Redemption Code screen showing gift code entry field and claim history area"
+                caption="Reward Redemption / Gift Code Screen (Reference)"
+                objectFit="contain"
+                maxWidthClass="max-w-[300px]"
+                onZoom={setLightboxImage}
+              />
+            </div>
+            <div className="md:col-span-7 space-y-4">
+              <h3 className="font-display text-xl font-bold text-[#0F172A]">
+                How Gift Codes Typically Work
+              </h3>
+              <p className="text-sm leading-relaxed text-gray-700 sm:text-base">
+                The Reward Redemption Code screen provides a field to apply time-limited promo
+                codes and view claim history. Codes shared on external channels often expire
+                quickly or include turnover terms before withdrawal.
+              </p>
+              <ul className="space-y-2.5 text-sm text-gray-700">
+                <li className="flex gap-2.5">
+                  <span
+                    className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[#FF7A00]"
+                    aria-hidden="true"
+                  />
+                  <span>Never pay third parties for &ldquo;guaranteed VIP gift codes.&rdquo;</span>
+                </li>
+                <li className="flex gap-2.5">
+                  <span
+                    className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[#FF7A00]"
+                    aria-hidden="true"
+                  />
+                  <span>Verify the domain before entering any redemption code or account details.</span>
+                </li>
+                <li className="flex gap-2.5">
+                  <span
+                    className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[#FF7A00]"
+                    aria-hidden="true"
+                  />
+                  <span>Check wagering and expiry conditions attached to any promotional reward.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        {/* 12. Responsible Gaming */}
+        <section id="responsible-gaming" className="scroll-mt-24 space-y-5">
+          <SectionOrangeBar title="Responsible Gaming on Maanwin" />
+          <div className="space-y-3">
+            {RESPONSIBLE_GAMING_RULES.map((rule) => (
+              <div
+                key={rule.title}
+                className="overflow-hidden rounded-lg border border-gray-200 bg-white shadow-xs"
+              >
+                <div className="bg-[#FF7A00] px-4 py-2 font-display text-sm font-bold text-white sm:text-base">
+                  {rule.title}
+                </div>
+                <p className="px-4 py-3 text-sm leading-relaxed text-gray-700">
+                  {rule.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Conclusion & Rating */}
+        <section id="conclusion" className="scroll-mt-24 space-y-5">
+          <SectionOrangeBar title="Conclusion" />
+          <p className="text-sm leading-relaxed text-gray-700 sm:text-base">
+            This complete visual overview brings together Maanwin Game Hub screenshots, Download
+            App instructions, Register &amp; Login steps, How to Play WinGo with its color chart,
+            Deposit &amp; Withdraw layouts, Refer &amp; Earn, Agent Salary, and Gift Code details.
+            Always check local laws, inspect URLs carefully, and set strict limits when using any
+            online gaming platform.
+          </p>
+
+          <div className="rounded-xl border border-gray-200 bg-[#F8F9FB] px-6 py-7 text-center">
+            <h3 className="font-display text-lg font-bold text-[#0F172A]">
+              How useful was this page?
+            </h3>
+            <p className="mt-1 text-xs text-gray-500">
+              Select a star rating saved locally in your browser.
+            </p>
+            <div
+              className="mt-4 inline-flex items-center gap-2"
+              role="radiogroup"
+              aria-label="Rate this page"
+            >
+              {[1, 2, 3, 4, 5].map((value) => {
+                const filled = value <= (hoverRating || rating);
+                return (
+                  <button
+                    key={value}
+                    type="button"
+                    aria-label={`Rate ${value} out of 5 stars`}
+                    onMouseEnter={() => setHoverRating(value)}
+                    onMouseLeave={() => setHoverRating(0)}
+                    onClick={() => handleRate(value)}
+                    className="flex h-11 w-11 items-center justify-center rounded-lg transition-transform hover:scale-110"
+                  >
+                    <Star
+                      className={`h-7 w-7 ${
+                        filled
+                          ? 'fill-[#FF7A00] text-[#FF7A00]'
+                          : 'fill-gray-200 text-gray-300'
+                      }`}
+                    />
+                  </button>
+                );
+              })}
+            </div>
+            {rating > 0 && (
+              <p className="mt-3 text-sm font-medium text-[#0F172A]">
+                Thanks! You rated this page {rating} / 5 stars.
+              </p>
+            )}
+          </div>
+        </section>
+      </div>
+    </div>
+  );
+}

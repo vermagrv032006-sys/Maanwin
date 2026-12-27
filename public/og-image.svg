@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" fill="none">
+  <rect width="1200" height="630" fill="#FFFFFF"/>
+  <rect x="44" y="44" width="1112" height="542" rx="24" fill="#F8F9FB" stroke="#E5E7EB" stroke-width="2"/>
+  <rect x="96" y="102" width="280" height="48" rx="24" fill="#FF7A00"/>
+  <text x="236" y="134" text-anchor="middle" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="22" font-weight="700">MAAN WIN OVERVIEW</text>
+  <text x="96" y="246" fill="#0F172A" font-family="Arial, sans-serif" font-size="72" font-weight="800">Maan Win Game</text>
+  <text x="96" y="316" fill="#374151" font-family="Arial, sans-serif" font-size="30" font-weight="500">Game Categories · WinGo Chart · APK Details</text>
+  <text x="96" y="362" fill="#374151" font-family="Arial, sans-serif" font-size="30" font-weight="500">Login Steps · Wallet Overview · FAQs</text>
+  <rect x="96" y="438" width="1008" height="86" rx="16" fill="#0F172A"/>
+  <text x="132" y="490" fill="#FF9F1C" font-family="monospace" font-size="24" font-weight="700">https://maanwin.cv/</text>
+  <text x="1068" y="490" text-anchor="end" fill="#E5E7EB" font-family="Arial, sans-serif" font-size="22">WinGo · K3 · 5D · Aviator · Plinko · Slots</text>
+  <rect x="868" y="128" width="210" height="210" rx="44" fill="#0F172A" stroke="#FF7A00" stroke-width="5"/>
+  <path d="M916 266L945 198L973 242L1001 198L1030 266" stroke="#FF9F1C" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M940 288H1006" stroke="#FFD166" stroke-width="8" stroke-linecap="round"/>
+</svg>

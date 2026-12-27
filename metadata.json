@@ -1,0 +1,6 @@
+{
+  "name": "Maanwin Guide – Independent Platform Information",
+  "description": "Independent informational guide covering Maanwin, Maan Win game formats, APK safety checks, login security, and common user questions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
