@@ -2,11 +2,9 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
   "trailingSlash": false,
-  "rewrites": [
-    {
-      "source": "/((?!assets/|favicon\\.svg|og-image\\.svg|robots\\.txt|sitemap\\.xml|404\\.html).*)",
-      "destination": "/index.html"
-    }
+  "redirects": [
+    { "source": "/about", "destination": "/about-us", "permanent": true },
+    { "source": "/contact", "destination": "/contact-us", "permanent": true }
   ],
   "headers": [
     {

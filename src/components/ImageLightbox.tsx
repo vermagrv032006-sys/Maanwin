@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { X, ZoomIn } from 'lucide-react';
+import { ASSET_DIMENSIONS } from '../data/content';
 
 interface ImageLightboxProps {
   image: { src: string; alt: string; caption?: string } | null;
@@ -79,6 +80,7 @@ export function ScreenshotCard({
   maxWidthClass = 'w-full',
   onZoom,
 }: ScreenshotCardProps) {
+  const dims = ASSET_DIMENSIONS[src];
   return (
     <figure className={`img-animate-in mx-auto ${maxWidthClass}`}>
       <button
@@ -91,10 +93,12 @@ export function ScreenshotCard({
           <img
             src={src}
             alt={alt}
+            width={dims?.width}
+            height={dims?.height}
             loading="lazy"
             decoding="async"
             referrerPolicy="no-referrer"
-            className={`w-full h-full transition-transform duration-500 ease-out group-hover:scale-[1.04] ${
+            className={`w-full ${aspectClass ? 'h-full' : 'h-auto'} transition-transform duration-500 ease-out group-hover:scale-[1.04] ${
               objectFit === 'contain' ? 'object-contain' : 'object-cover object-top'
             }`}
           />

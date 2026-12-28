@@ -10,7 +10,7 @@ import {
 } from 'lucide-react';
 import type { GameCategoryCard } from '../data/content';
 
-export const MAANWIN_LOGO_SRC = '/assets/aistudio/maanwin-768x768_ba6b2425.jpeg';
+export const MAANWIN_LOGO_SRC = '/assets/opt/logo.webp';
 
 export function BrandEmblem({ className = 'w-8 h-8' }: { className?: string }) {
   return (

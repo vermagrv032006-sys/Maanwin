@@ -121,7 +121,6 @@ const HOME_SSG_META: RouteSeoMeta = {
   ogType: 'website',
   schemaType: 'WebPage',
   breadcrumbs: [{ name: 'MAANWIN', path: '/' }],
-  faqItems: FAQ_SCHEMA_ITEMS,
 };
 
 const ROUTE_SEO_META: RouteSeoMeta[] = [
@@ -400,8 +399,8 @@ function buildStaticBodyFallback(meta: RouteSeoMeta): string {
     .join('');
 
   const homeFaqHtml =
-    meta.route === '/' && meta.faqItems?.length
-      ? `<section style="margin-top:24px"><h2 style="font-size:20px;font-weight:700;color:#FF7A00;margin-bottom:8px">Frequently Asked Questions (MAANWIN FAQ)</h2>${meta.faqItems
+    meta.route === '/' && FAQ_SCHEMA_ITEMS.length
+      ? `<section style="margin-top:24px"><h2 style="font-size:20px;font-weight:700;color:#FF7A00;margin-bottom:8px">Frequently Asked Questions (MAANWIN FAQ)</h2>${FAQ_SCHEMA_ITEMS
           .map(
             (q) =>
               `<div style="margin-bottom:12px"><h3 style="font-size:16px;font-weight:700;color:#0F172A;margin-bottom:4px">${escapeHtml(q.question)}</h3><p style="color:#374151;line-height:1.5">${escapeHtml(q.answer)}</p></div>`
@@ -578,17 +577,6 @@ function buildRouteHtml(baseHtml: string, meta: RouteSeoMeta): string {
           url: item.url,
         })),
       });
-      if (meta.faqItems?.length) {
-        schemaGraph.push({
-          '@type': 'FAQPage',
-          '@id': `${canonical}#faq`,
-          mainEntity: meta.faqItems.map((item) => ({
-            '@type': 'Question',
-            name: item.question,
-            acceptedAnswer: { '@type': 'Answer', text: item.answer },
-          })),
-        });
-      }
     }
   }
 
@@ -719,6 +707,24 @@ export default defineConfig(() => {
 
           // Pre-render real 404 page (noindex, follow, no canonical)
           fs.writeFileSync(path.join(distDir, '404.html'), buildNotFoundHtml(baseHtml));
+        },
+      },
+      // Prune unused source uploads (.mp4, Screenshot_*.png, and originals replaced by /assets/opt/*.webp)
+      // ONLY from dist/assets/aistudio so public/assets/aistudio stays untouched while keeping deployment lean.
+      {
+        name: 'prune-unused-dist-aistudio-assets',
+        apply: 'build',
+        closeBundle(error?: Error): void {
+          if (error) return;
+          const distUploadDir = path.resolve(__dirname, 'dist/assets/aistudio');
+          if (!fs.existsSync(distUploadDir)) return;
+          const keepFiles = new Set(['maanwin-768x768_ba6b2425.jpeg']);
+          for (const entry of fs.readdirSync(distUploadDir)) {
+            if (!keepFiles.has(entry)) {
+              const target = path.join(distUploadDir, entry);
+              fs.rmSync(target, { recursive: true, force: true });
+            }
+          }
         },
       },
     ],

@@ -94,7 +94,6 @@ export const PAGE_SEO: Record<string, PageSeo> = {
     changefreq: 'weekly',
     priority: '1.0',
     schemaType: 'WebPage',
-    faqItems: FAQ_SCHEMA_ITEMS,
   },
   '/about-us': {
     path: '/about-us',
@@ -431,17 +430,6 @@ export function buildStructuredData(seo: PageSeo): Record<string, unknown> {
           url: item.url,
         })),
       });
-      if (seo.faqItems?.length) {
-        graph.push({
-          '@type': 'FAQPage',
-          '@id': `${canonical}#faq`,
-          mainEntity: seo.faqItems.map((item) => ({
-            '@type': 'Question',
-            name: item.question,
-            acceptedAnswer: { '@type': 'Answer', text: item.answer },
-          })),
-        });
-      }
     }
   }
 
