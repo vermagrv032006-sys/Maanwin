@@ -118,12 +118,20 @@ export function FaqPage() {
       <div className="rounded-xl border border-gray-200 bg-[#F8F9FB] p-6">
         <h2 className="font-display text-lg font-bold text-[#0F172A]">Need More Information?</h2>
         <p className="mt-1.5 text-sm leading-relaxed text-gray-700">
-          Visit{' '}
+          Explore{' '}
+          <Link to="/maanwin-app" className="font-semibold text-[#FF7A00] hover:underline">
+            MAANWIN App
+          </Link>
+          ,{' '}
           <Link to="/guide" className="font-semibold text-[#FF7A00] hover:underline">
-            Platform Steps
-          </Link>{' '}
-          for APK and login checklists, or send feedback via{' '}
-          <Link to="/contact" className="font-semibold text-[#FF7A00] hover:underline">
+            Login &amp; Link Steps
+          </Link>
+          ,{' '}
+          <Link to="/responsible-gaming" className="font-semibold text-[#FF7A00] hover:underline">
+            Responsible Gaming
+          </Link>
+          , or send feedback via{' '}
+          <Link to="/contact-us" className="font-semibold text-[#FF7A00] hover:underline">
             Contact Us
           </Link>
           .

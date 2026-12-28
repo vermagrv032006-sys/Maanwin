@@ -35,7 +35,7 @@ export function PrivacyPolicyPage() {
           <h2 className="font-display text-lg font-bold text-[#0F172A]">3. Contact Form</h2>
           <p>
             The form on our{' '}
-            <Link to="/contact" className="font-semibold text-[#FF7A00] hover:underline">
+            <Link to="/contact-us" className="font-semibold text-[#FF7A00] hover:underline">
               Contact Us
             </Link>{' '}
             page validates entries locally in the browser in this default build. If connected to

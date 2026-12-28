@@ -45,13 +45,14 @@ export function ContactPage() {
   return (
     <div className="mx-auto max-w-[920px] px-4 py-10 sm:px-6 lg:px-8 lg:py-12 space-y-8">
       <div>
-        <Breadcrumbs items={PAGE_SEO['/contact'].breadcrumbs} />
+        <Breadcrumbs items={PAGE_SEO['/contact-us'].breadcrumbs} />
         <h1 className="rounded-lg bg-[#FF7A00] px-5 py-3.5 text-center font-display text-2xl font-extrabold text-white shadow-sm sm:text-3xl">
           Contact Us
         </h1>
         <p className="mt-4 text-sm leading-relaxed text-gray-700 sm:text-base">
-          Share corrections, suggest new topics, or ask general questions about the information
-          published on this site.
+          Share corrections, suggest new topics, or ask general questions about the{' '}
+          <strong>MAANWIN</strong> information published on{' '}
+          <span className="font-mono text-xs font-semibold">maanwin.cv</span>.
         </p>
       </div>
 
@@ -64,6 +65,12 @@ export function ContactPage() {
               external sites. Never share passwords, OTP codes, or bank details in this form.
             </p>
           </div>
+          <div className="rounded-xl border border-gray-200 bg-[#FFF7ED] p-5 text-sm space-y-1.5">
+            <h2 className="font-display text-sm font-bold text-[#0F172A]">Direct Email</h2>
+            <p className="text-xs leading-relaxed text-gray-700">
+              [Placeholder: Add your verified contact email address, e.g., support@yourdomain]
+            </p>
+          </div>
           <div className="rounded-xl border border-gray-200 bg-[#F8F9FB] p-5 text-sm space-y-2">
             <p className="font-bold text-[#0F172A]">Quick Links</p>
             <ul className="space-y-1.5">
@@ -71,10 +78,16 @@ export function ContactPage() {
                 <Link to="/faq" className="font-medium text-[#FF7A00] hover:underline">FAQ</Link>
               </li>
               <li>
+                <Link to="/terms-and-conditions" className="font-medium text-[#FF7A00] hover:underline">Terms &amp; Conditions</Link>
+              </li>
+              <li>
                 <Link to="/privacy-policy" className="font-medium text-[#FF7A00] hover:underline">Privacy Policy</Link>
               </li>
               <li>
                 <Link to="/disclaimer" className="font-medium text-[#FF7A00] hover:underline">Disclaimer</Link>
+              </li>
+              <li>
+                <Link to="/responsible-gaming" className="font-medium text-[#FF7A00] hover:underline">Responsible Gaming</Link>
               </li>
             </ul>
           </div>

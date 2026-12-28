@@ -47,10 +47,18 @@ export function DisclaimerPage() {
           <h2 className="font-display text-lg font-bold text-[#0F172A]">4. Updates &amp; Corrections</h2>
           <p>
             If you spot outdated or inaccurate details, please reach out via{' '}
-            <Link to="/contact" className="font-semibold text-[#FF7A00] hover:underline">
+            <Link to="/contact-us" className="font-semibold text-[#FF7A00] hover:underline">
               Contact Us
             </Link>
-            .
+            . Please also review our{' '}
+            <Link to="/terms-and-conditions" className="font-semibold text-[#FF7A00] hover:underline">
+              Terms &amp; Conditions
+            </Link>{' '}
+            and{' '}
+            <Link to="/responsible-gaming" className="font-semibold text-[#FF7A00] hover:underline">
+              Responsible Gaming
+            </Link>{' '}
+            pages.
           </p>
         </section>
       </article>

@@ -5,22 +5,28 @@ import { BrandEmblem } from './Graphics';
 import { SeoHead } from './SeoHead';
 
 const HEADER_LINKS = [
-  { to: '/', label: 'Maanwin Game', end: true },
-  { to: '/about', label: 'About Us', end: false },
-  { to: '/contact', label: 'Contact Us', end: false },
-  { to: '/privacy-policy', label: 'Privacy Policy', end: false },
+  { to: '/', label: 'MAANWIN', end: true },
+  { to: '/maanwin-app', label: 'MAANWIN App', end: false },
+  { to: '/about-us', label: 'About Us', end: false },
+  { to: '/contact-us', label: 'Contact Us', end: false },
+  { to: '/responsible-gaming', label: 'Responsible Gaming', end: false },
+  { to: '/faq', label: 'FAQ', end: false },
 ];
 
 const MOBILE_EXTRA_LINKS = [
-  { to: '/features', label: 'Maanwin Games' },
-  { to: '/guide', label: 'Register, Login & APK' },
-  { to: '/faq', label: 'FAQ' },
+  { to: '/features', label: 'Game Categories' },
+  { to: '/guide', label: 'Login & Wallet Steps' },
+  { to: '/terms-and-conditions', label: 'Terms & Conditions' },
+  { to: '/privacy-policy', label: 'Privacy Policy' },
   { to: '/disclaimer', label: 'Disclaimer' },
+  { to: '/sitemap', label: 'HTML Sitemap' },
 ];
 
 const FOOTER_LEGAL_LINKS = [
-  { to: '/about', label: 'About Us' },
-  { to: '/contact', label: 'Contact Us' },
+  { to: '/about-us', label: 'About Us' },
+  { to: '/contact-us', label: 'Contact Us' },
+  { to: '/responsible-gaming', label: 'Responsible Gaming' },
+  { to: '/terms-and-conditions', label: 'Terms & Conditions' },
   { to: '/privacy-policy', label: 'Privacy Policy' },
   { to: '/disclaimer', label: 'Disclaimer' },
 ];
@@ -67,7 +73,7 @@ export function Layout({ children }: { children: ReactNode }) {
 
           <nav
             aria-label="Primary navigation"
-            className="hidden md:flex items-center gap-7 text-sm font-semibold text-gray-100"
+            className="hidden lg:flex items-center gap-6 text-sm font-semibold text-gray-100"
           >
             {HEADER_LINKS.map((item) => (
               <NavLink
@@ -85,12 +91,6 @@ export function Layout({ children }: { children: ReactNode }) {
                 {item.label}
               </NavLink>
             ))}
-            <Link
-              to="/#responsible-gaming"
-              className="relative py-2 text-white whitespace-nowrap shrink-0 transition-colors duration-150 hover:text-[#FF9F1C]"
-            >
-              Responsible Gaming
-            </Link>
           </nav>
 
           <button
@@ -99,7 +99,7 @@ export function Layout({ children }: { children: ReactNode }) {
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-nav-drawer"
             aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="inline-flex md:hidden h-11 w-11 items-center justify-center rounded-lg border border-white/15 text-white hover:bg-white/10"
+            className="inline-flex lg:hidden h-11 w-11 items-center justify-center rounded-lg border border-white/15 text-white hover:bg-white/10"
           >
             {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -109,7 +109,7 @@ export function Layout({ children }: { children: ReactNode }) {
           <nav
             id="mobile-nav-drawer"
             aria-label="Mobile navigation"
-            className="border-t border-white/10 bg-[#0F172A] md:hidden"
+            className="border-t border-white/10 bg-[#0F172A] lg:hidden"
           >
             <div className="mx-auto flex max-w-[1160px] flex-col px-4 py-2 sm:px-6">
               {HEADER_LINKS.map((item) => (
@@ -126,13 +126,6 @@ export function Layout({ children }: { children: ReactNode }) {
                   {item.label}
                 </NavLink>
               ))}
-              <Link
-                to="/#responsible-gaming"
-                onClick={() => setMobileMenuOpen(false)}
-                className="flex min-h-[44px] items-center border-b border-white/8 text-sm font-semibold text-gray-100 hover:text-[#FF9F1C]"
-              >
-                Responsible Gaming
-              </Link>
               {MOBILE_EXTRA_LINKS.map((item) => (
                 <NavLink
                   key={item.to}
@@ -159,7 +152,7 @@ export function Layout({ children }: { children: ReactNode }) {
       <footer className="border-t-2 border-[#FF7A00] bg-[#0B1220] text-gray-300">
         <div className="mx-auto max-w-[1160px] px-4 py-12 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
-            <div className="md:col-span-5 space-y-3">
+            <div className="md:col-span-4 space-y-3">
               <Link
                 to="/"
                 className="inline-flex items-center gap-2.5 text-xl font-extrabold text-white font-display"
@@ -170,25 +163,26 @@ export function Layout({ children }: { children: ReactNode }) {
                 </span>
               </Link>
               <p className="max-w-sm text-sm leading-relaxed text-gray-400">
-                Complete visual overview of Maanwin — covering Register, Login, Download App,
-                WinGo Game, Deposit, Withdraw, Refer &amp; Earn, Agent Salary, and Gift Code
-                sections.
+                MAANWIN informational overview on maanwin.cv — covering WinGo, K3, Aviator, App
+                overview, Register, Login, Deposit, Withdraw, Refer &amp; Earn, and Gift Code
+                references.
               </p>
             </div>
 
             <div className="md:col-span-3 space-y-3">
-              <h2 className="font-display text-sm font-bold text-[#FF9F1C]">Sections</h2>
+              <h2 className="font-display text-sm font-bold text-[#FF9F1C]">MAANWIN Pages</h2>
               <ul className="space-y-2 text-sm">
-                <li><Link to="/features" className="hover:text-[#FF9F1C]">Maanwin Games &amp; Categories</Link></li>
-                <li><Link to="/guide" className="hover:text-[#FF9F1C]">Register, Login &amp; APK</Link></li>
-                <li><Link to="/#how-to-play" className="hover:text-[#FF9F1C]">How to Play WinGo</Link></li>
-                <li><Link to="/#deposit" className="hover:text-[#FF9F1C]">Deposit &amp; Withdraw</Link></li>
+                <li><Link to="/" className="hover:text-[#FF9F1C]">MAANWIN Homepage</Link></li>
+                <li><Link to="/maanwin-app" className="hover:text-[#FF9F1C]">MAANWIN App</Link></li>
+                <li><Link to="/features" className="hover:text-[#FF9F1C]">Game Categories</Link></li>
+                <li><Link to="/guide" className="hover:text-[#FF9F1C]">Login &amp; Wallet Steps</Link></li>
+                <li><Link to="/#how-to-play" className="hover:text-[#FF9F1C]">WinGo Color Chart</Link></li>
                 <li><Link to="/#gift-code" className="hover:text-[#FF9F1C]">Gift Code</Link></li>
               </ul>
             </div>
 
-            <div className="md:col-span-2 space-y-3">
-              <h2 className="font-display text-sm font-bold text-[#FF9F1C]">Pages</h2>
+            <div className="md:col-span-3 space-y-3">
+              <h2 className="font-display text-sm font-bold text-[#FF9F1C]">Info &amp; Policies</h2>
               <ul className="space-y-2 text-sm">
                 {FOOTER_LEGAL_LINKS.map((link) => (
                   <li key={link.to}>
@@ -201,9 +195,10 @@ export function Layout({ children }: { children: ReactNode }) {
             </div>
 
             <div className="md:col-span-2 space-y-3">
-              <h2 className="font-display text-sm font-bold text-[#FF9F1C]">Index</h2>
+              <h2 className="font-display text-sm font-bold text-[#FF9F1C]">Directory</h2>
               <ul className="space-y-2 text-sm">
                 <li><Link to="/faq" className="hover:text-[#FF9F1C]">FAQ</Link></li>
+                <li><Link to="/sitemap" className="hover:text-[#FF9F1C]">HTML Sitemap</Link></li>
                 <li><a href="/sitemap.xml" className="hover:text-[#FF9F1C]">XML Sitemap</a></li>
                 <li><a href="/robots.txt" className="hover:text-[#FF9F1C]">Robots.txt</a></li>
               </ul>
@@ -212,7 +207,7 @@ export function Layout({ children }: { children: ReactNode }) {
 
           <div className="mt-10 flex flex-col gap-2 border-t border-white/10 pt-6 text-center text-xs text-gray-400 sm:flex-row sm:items-center sm:justify-between sm:text-left">
             <p className="font-semibold text-[#FF9F1C]">
-              © 2026 Maanwin · maanwin.cv
+              © 2026 MAANWIN · maanwin.cv
             </p>
             <p>Informational overview · Screenshots shown for reference only · 18+ awareness.</p>
           </div>

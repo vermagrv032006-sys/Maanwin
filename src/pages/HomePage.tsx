@@ -82,37 +82,39 @@ export function HomePage() {
       <ImageLightbox image={lightboxImage} onClose={() => setLightboxImage(null)} />
 
       <div className="mx-auto max-w-[1060px] px-4 py-8 sm:px-6 lg:px-8 lg:py-10 space-y-14">
-        {/* 1. Hero Opening: Maanwin first, then Maanwin Game */}
+        {/* 1. Hero Opening: Focused cleanly on MAANWIN */}
         <section id="overview" className="scroll-mt-24 space-y-6">
           <h1 className="font-display text-3xl font-bold tracking-tight text-[#111827] sm:text-4xl">
-            Maanwin – Maanwin Game 2027
+            MAANWIN
           </h1>
 
           <div className="space-y-4 text-sm leading-relaxed text-gray-800 sm:text-[15.5px]">
             <p>
-              <strong className="font-bold text-[#FF7A00]">Maanwin</strong> brings together popular{' '}
-              <strong className="font-bold text-[#FF7A00]">Maanwin Game</strong> categories
-              including{' '}
+              <strong className="font-bold text-[#FF7A00]">What is MAANWIN?</strong>{' '}
+              <strong className="font-bold text-[#111827]">MAANWIN</strong> (also searched as{' '}
+              <strong className="font-semibold text-[#111827]">Maanwin Game</strong> or Maan Win)
+              refers to mobile-first gaming categories including{' '}
               <strong className="font-semibold text-[#111827]">
                 WinGo, K3, 5D, Aviator, Plinko, Slots, Poker, Fishing, and Sports
               </strong>
-              , built for fast mobile-first browsing and gameplay awareness.
+              .
             </p>
             <p>
-              Find complete <strong className="font-bold text-[#FF7A00]">Maanwin</strong> details
-              on one page—covering <strong className="font-semibold text-[#111827]">Register</strong>,{' '}
-              <strong className="font-bold text-[#FF7A00]">Maanwin Login</strong>,{' '}
+              On <span className="font-mono text-sm font-semibold">maanwin.cv</span>, you can browse
+              clear visual references for{' '}
+              <strong className="font-semibold text-[#111827]">Register</strong>,{' '}
+              <strong className="font-bold text-[#FF7A00]">MAANWIN Login</strong>,{' '}
               <strong className="font-semibold text-[#111827]">
-                Maanwin App download, How to Play WinGo, Deposit, Withdraw, Gift Codes, and Refer
-                &amp; Earn
+                MAANWIN App &amp; APK safety, How to Play WinGo, Deposit, Withdraw, Gift Codes,
+                and Refer &amp; Earn
               </strong>
-              .
+              —all organized in one fast, mobile-friendly hub.
             </p>
           </div>
 
           {/* Signature dark-navy-to-orange gradient banner bar */}
           <div className="rounded-xl bg-gradient-to-r from-[#0B1220] via-[#4A2206] to-[#FF7A00] px-5 py-4 text-center font-display text-xl font-extrabold text-white shadow-md sm:text-2xl">
-            Maanwin · Maanwin Game
+            MAANWIN · Maanwin Game
           </div>
 
           <div className="flex flex-col items-center gap-5 pt-2">
@@ -262,10 +264,10 @@ export function HomePage() {
           />
           <div className="text-center">
             <Link
-              to="/guide"
+              to="/maanwin-app"
               className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-[#FF7A00] px-6 py-2.5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#E66600]"
             >
-              <span>Read Full APK Safety Checklist</span>
+              <span>Open MAANWIN App &amp; APK Overview</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
@@ -757,30 +759,80 @@ export function HomePage() {
           </div>
         </section>
 
+        {/* 15. Explore All MAANWIN Pages */}
+        <section id="site-pages" className="scroll-mt-24 space-y-5">
+          <SectionOrangeBar title="Explore All MAANWIN Pages" />
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 text-sm">
+            {[
+              { to: '/maanwin-app', title: 'MAANWIN App', desc: 'Browser vs APK comparison & safety checks.' },
+              { to: '/features', title: 'Game Categories', desc: 'WinGo, K3, 5D, Aviator, Slots & Poker.' },
+              { to: '/guide', title: 'Login & Wallet Steps', desc: 'Register, login, deposit, withdraw & link checks.' },
+              { to: '/faq', title: 'FAQs', desc: 'Quick answers about MAANWIN & WinGo.' },
+              { to: '/responsible-gaming', title: 'Responsible Gaming', desc: 'Limits, warning signs & 18+ awareness.' },
+              { to: '/about-us', title: 'About Us', desc: 'Editorial standards & transparency note.' },
+              { to: '/contact-us', title: 'Contact Us', desc: 'Send feedback or content corrections.' },
+              { to: '/terms-and-conditions', title: 'Terms & Conditions', desc: 'Website usage policy & liability limits.' },
+              { to: '/privacy-policy', title: 'Privacy Policy', desc: 'Data minimization & local storage info.' },
+              { to: '/disclaimer', title: 'Disclaimer', desc: 'Non-affiliation & risk notices.' },
+              { to: '/sitemap', title: 'HTML Sitemap', desc: 'Complete directory of all site pages.' },
+            ].map((page) => (
+              <Link
+                key={page.to}
+                to={page.to}
+                className="group rounded-xl border border-gray-200 bg-[#F8F9FB] p-4 transition-all hover:border-[#FF7A00] hover:bg-white hover:shadow-sm"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-display font-bold text-[#0F172A] group-hover:text-[#FF7A00]">
+                    {page.title}
+                  </span>
+                  <ArrowRight className="h-4 w-4 shrink-0 text-[#FF7A00]" aria-hidden="true" />
+                </div>
+                <p className="mt-1 text-xs text-gray-600">{page.desc}</p>
+              </Link>
+            ))}
+          </div>
+        </section>
+
         {/* Conclusion & Rating */}
         <section id="conclusion" className="scroll-mt-24 space-y-5">
           <SectionOrangeBar title="Conclusion" />
           <p className="text-sm leading-relaxed text-gray-700 sm:text-base">
             This complete visual overview brings together{' '}
             <Link to="/features" className="font-semibold text-[#FF7A00] hover:underline">
-              Maanwin Game categories
+              MAANWIN Game categories
+            </Link>
+            ,{' '}
+            <Link to="/maanwin-app" className="font-semibold text-[#FF7A00] hover:underline">
+              MAANWIN App &amp; APK safety
             </Link>
             ,{' '}
             <Link to="/guide" className="font-semibold text-[#FF7A00] hover:underline">
-              Maanwin login, register, APK, deposit, and withdrawal steps
+              login, register, deposit, and withdrawal steps
             </Link>
             , How to Play WinGo with its color chart, Refer &amp; Earn, Agent Salary, and Gift
             Code details. Visit our{' '}
             <Link to="/faq" className="font-semibold text-[#FF7A00] hover:underline">
-              Maanwin FAQ
-            </Link>{' '}
-            for quick answers, or check{' '}
-            <Link to="/about" className="font-semibold text-[#FF7A00] hover:underline">
+              MAANWIN FAQ
+            </Link>
+            ,{' '}
+            <Link to="/responsible-gaming" className="font-semibold text-[#FF7A00] hover:underline">
+              Responsible Gaming
+            </Link>
+            ,{' '}
+            <Link to="/about-us" className="font-semibold text-[#FF7A00] hover:underline">
               About Us
-            </Link>{' '}
-            and{' '}
+            </Link>
+            ,{' '}
+            <Link to="/terms-and-conditions" className="font-semibold text-[#FF7A00] hover:underline">
+              Terms &amp; Conditions
+            </Link>
+            ,{' '}
             <Link to="/disclaimer" className="font-semibold text-[#FF7A00] hover:underline">
               Disclaimer
+            </Link>
+            , or{' '}
+            <Link to="/sitemap" className="font-semibold text-[#FF7A00] hover:underline">
+              Sitemap
             </Link>{' '}
             before using any external platform.
           </p>

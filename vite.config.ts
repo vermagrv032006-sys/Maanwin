@@ -5,9 +5,9 @@ import path from 'path';
 import { defineConfig } from 'vite';
 
 const SITE_ORIGIN = 'https://maanwin.cv';
-const SITE_NAME = 'Maanwin';
+const SITE_NAME = 'MAANWIN';
 const SITE_LOGO_URL = `${SITE_ORIGIN}/assets/aistudio/maanwin-768x768_ba6b2425.jpeg`;
-const LAST_MODIFIED = '2026-12-26';
+const LAST_MODIFIED = '2026-12-27';
 
 interface RouteSeoMeta {
   route: string;
@@ -24,14 +24,14 @@ interface RouteSeoMeta {
 
 const FAQ_SCHEMA_ITEMS: Array<{ question: string; answer: string }> = [
   {
-    question: 'What is Maanwin and Maanwin Game?',
+    question: 'What is MAANWIN and Maanwin Game?',
     answer:
-      'Maanwin (also searched as Maan Win or Maan Win Game) refers to mobile-first online gaming categories featuring quick-play formats such as WinGo color prediction, K3, 5D, Aviator crash rounds, Plinko, Limbo, Slots, Poker, Fishing, and Sports.',
+      'MAANWIN (also searched as Maan Win or Maanwin Game) refers to mobile-first online gaming categories featuring quick-play formats such as WinGo color prediction, K3, 5D, Aviator crash rounds, Plinko, Limbo, Slots, Poker, Fishing, and Sports.',
   },
   {
-    question: 'What game categories are included in Maanwin?',
+    question: 'What game categories are included in MAANWIN?',
     answer:
-      'Commonly listed Maanwin game categories include WinGo (30Sec, 1Min, 3Min, 5Min), K3 and 5D draw formats, Aviator, Chicken Road 2, Slots & Casino, Plinko & Limbo, Poker & Card Games, Fishing, and Sports-themed lobbies.',
+      'Commonly listed MAANWIN game categories include WinGo (30Sec, 1Min, 3Min, 5Min), K3 and 5D draw formats, Aviator, Chicken Road 2, Slots & Casino, Plinko & Limbo, Poker & Card Games, Fishing, and Sports-themed lobbies.',
   },
   {
     question: 'How does the WinGo color and number chart work?',
@@ -39,24 +39,24 @@ const FAQ_SCHEMA_ITEMS: Array<{ question: string; answer: string }> = [
       'Standard WinGo charts map digits 0 through 9 to three colors: Green corresponds to 1, 3, 7, and 9; Red corresponds to 2, 4, 6, and 8; and Violet corresponds to 0 and 5.',
   },
   {
-    question: 'How do Maanwin login and registration workflows work?',
+    question: 'How do MAANWIN login and registration workflows work?',
     answer:
-      'On external gaming portals, registration typically asks for a mobile number, a unique password (8–15 characters), and confirmation, while Maanwin login uses those saved credentials. Always check the domain name first and never share OTP codes.',
+      'On external gaming portals, registration typically asks for a mobile number, a unique password (8–15 characters), and confirmation, while MAANWIN login uses those saved credentials. Always check the domain name first and never share OTP codes.',
   },
   {
-    question: 'What should I verify when clicking a Maanwin link?',
+    question: 'What should I verify when clicking a MAANWIN link?',
     answer:
       'Numbered variations such as Maan Win 22, Maan Win 38, or Maan Win 55 often appear across mirror sites and search autocomplete. Inspect every character of the URL, confirm HTTPS, and avoid entering passwords on unfamiliar domains.',
   },
   {
-    question: 'What should I check before installing a Maanwin APK on Android?',
+    question: 'What should I check before installing a MAANWIN APK on Android?',
     answer:
       'External APK files bypass standard app store checks. Review requested permissions carefully (decline SMS inbox, contacts, or accessibility access), scan the file with a security tool, and turn off "Install from Unknown Sources" afterward.',
   },
   {
-    question: 'How do Maanwin deposit and withdrawal menus typically work?',
+    question: 'How do MAANWIN deposit and withdrawal menus typically work?',
     answer:
-      'Deposit screens generally display preset amounts alongside options such as UPI-QR, Paytm, USDT, or ARPay, while Maanwin withdrawal screens require binding a bank account or payout address first. Always read minimum limits and turnover terms.',
+      'Deposit screens generally display preset amounts alongside options such as UPI-QR, Paytm, USDT, or ARPay, while MAANWIN withdrawal screens require binding a bank account or payout address first. Always read minimum limits and turnover terms.',
   },
   {
     question: 'Does maanwin.cv host login, deposit, withdrawal, or APK downloads?',
@@ -85,87 +85,285 @@ const GAME_CATEGORY_SCHEMA_ITEMS = [
 ];
 
 const HOME_SSG_EXTRA_HTML = `
-<section style="margin-top:24px"><h2 style="font-size:20px;font-weight:700;color:#FF7A00;margin-bottom:8px">Maanwin Platform Details</h2><table style="width:100%;border-collapse:collapse;font-size:14px"><tbody><tr><th style="text-align:left;padding:8px;border:1px solid #e5e7eb">Platform Name</th><td style="padding:8px;border:1px solid #e5e7eb">Maanwin (Maan Win)</td></tr><tr><th style="text-align:left;padding:8px;border:1px solid #e5e7eb">Game Categories</th><td style="padding:8px;border:1px solid #e5e7eb">WinGo, K3, 5D, Aviator, Slots, Plinko, Poker, Fishing, Sports</td></tr><tr><th style="text-align:left;padding:8px;border:1px solid #e5e7eb">Access Options</th><td style="padding:8px;border:1px solid #e5e7eb">Mobile Web Browser &amp; Android APK</td></tr><tr><th style="text-align:left;padding:8px;border:1px solid #e5e7eb">Wallet Sections</th><td style="padding:8px;border:1px solid #e5e7eb">Deposit, Withdraw, Bank Binding, Transaction History</td></tr><tr><th style="text-align:left;padding:8px;border:1px solid #e5e7eb">Payment Modes Shown</th><td style="padding:8px;border:1px solid #e5e7eb">UPI-QR, PayTM, BankCard, USDT, ARPay (reference)</td></tr><tr><th style="text-align:left;padding:8px;border:1px solid #e5e7eb">Domain</th><td style="padding:8px;border:1px solid #e5e7eb">maanwin.cv</td></tr></tbody></table></section>
-<section style="margin-top:24px"><h2 style="font-size:20px;font-weight:700;color:#FF7A00;margin-bottom:8px">Maanwin Deposit &amp; Withdrawal Summary (Reference Screenshots)</h2><table style="width:100%;border-collapse:collapse;font-size:14px"><thead><tr><th style="text-align:left;padding:8px;border:1px solid #e5e7eb">Action</th><th style="text-align:left;padding:8px;border:1px solid #e5e7eb">Limits Shown</th><th style="text-align:left;padding:8px;border:1px solid #e5e7eb">Methods Shown</th></tr></thead><tbody><tr><td style="padding:8px;border:1px solid #e5e7eb">Deposit</td><td style="padding:8px;border:1px solid #e5e7eb">Min ₹100 · Max ₹50,000</td><td style="padding:8px;border:1px solid #e5e7eb">UPI-QR, Innate UPI-QR, PayTM, USDT, ARPay</td></tr><tr><td style="padding:8px;border:1px solid #e5e7eb">Withdrawal</td><td style="padding:8px;border:1px solid #e5e7eb">Min ₹1,000 · Max ₹1,000,000 (Daily limit: 3)</td><td style="padding:8px;border:1px solid #e5e7eb">BankCard, UPI, USDT, ARPay</td></tr></tbody></table></section>
+<section style="margin-top:24px"><h2 style="font-size:20px;font-weight:700;color:#FF7A00;margin-bottom:8px">MAANWIN Platform Details</h2><table style="width:100%;border-collapse:collapse;font-size:14px"><tbody><tr><th style="text-align:left;padding:8px;border:1px solid #e5e7eb">Platform Name</th><td style="padding:8px;border:1px solid #e5e7eb">Maanwin (Maan Win)</td></tr><tr><th style="text-align:left;padding:8px;border:1px solid #e5e7eb">Game Categories</th><td style="padding:8px;border:1px solid #e5e7eb">WinGo, K3, 5D, Aviator, Slots, Plinko, Poker, Fishing, Sports</td></tr><tr><th style="text-align:left;padding:8px;border:1px solid #e5e7eb">Access Options</th><td style="padding:8px;border:1px solid #e5e7eb">Mobile Web Browser &amp; Android APK</td></tr><tr><th style="text-align:left;padding:8px;border:1px solid #e5e7eb">Wallet Sections</th><td style="padding:8px;border:1px solid #e5e7eb">Deposit, Withdraw, Bank Binding, Transaction History</td></tr><tr><th style="text-align:left;padding:8px;border:1px solid #e5e7eb">Payment Modes Shown</th><td style="padding:8px;border:1px solid #e5e7eb">UPI-QR, PayTM, BankCard, USDT, ARPay (reference)</td></tr><tr><th style="text-align:left;padding:8px;border:1px solid #e5e7eb">Domain</th><td style="padding:8px;border:1px solid #e5e7eb">maanwin.cv</td></tr></tbody></table></section>
+<section style="margin-top:24px"><h2 style="font-size:20px;font-weight:700;color:#FF7A00;margin-bottom:8px">MAANWIN Deposit &amp; Withdrawal Summary (Reference Screenshots)</h2><table style="width:100%;border-collapse:collapse;font-size:14px"><thead><tr><th style="text-align:left;padding:8px;border:1px solid #e5e7eb">Action</th><th style="text-align:left;padding:8px;border:1px solid #e5e7eb">Limits Shown</th><th style="text-align:left;padding:8px;border:1px solid #e5e7eb">Methods Shown</th></tr></thead><tbody><tr><td style="padding:8px;border:1px solid #e5e7eb">Deposit</td><td style="padding:8px;border:1px solid #e5e7eb">Min ₹100 · Max ₹50,000</td><td style="padding:8px;border:1px solid #e5e7eb">UPI-QR, Innate UPI-QR, PayTM, USDT, ARPay</td></tr><tr><td style="padding:8px;border:1px solid #e5e7eb">Withdrawal</td><td style="padding:8px;border:1px solid #e5e7eb">Min ₹1,000 · Max ₹1,000,000 (Daily limit: 3)</td><td style="padding:8px;border:1px solid #e5e7eb">BankCard, UPI, USDT, ARPay</td></tr></tbody></table></section>
 <section style="margin-top:24px"><h2 style="font-size:20px;font-weight:700;color:#FF7A00;margin-bottom:8px">WinGo Colour &amp; Number Chart</h2><ul><li>Green: 1, 3, 7, 9</li><li>Red: 2, 4, 6, 8</li><li>Violet: 0, 5</li></ul></section>
-<section style="margin-top:24px"><h2 style="font-size:20px;font-weight:700;color:#FF7A00;margin-bottom:8px">Maanwin Agent Daily Salary Reference Table</h2><table style="width:100%;border-collapse:collapse;font-size:14px"><thead><tr><th style="text-align:left;padding:8px;border:1px solid #e5e7eb">Team Members</th><th style="text-align:left;padding:8px;border:1px solid #e5e7eb">Min Team Deposit</th><th style="text-align:left;padding:8px;border:1px solid #e5e7eb">Daily Salary Shown</th></tr></thead><tbody><tr><td style="padding:6px 8px;border:1px solid #e5e7eb">10</td><td style="padding:6px 8px;border:1px solid #e5e7eb">₹5,000</td><td style="padding:6px 8px;border:1px solid #e5e7eb">₹600</td></tr><tr><td style="padding:6px 8px;border:1px solid #e5e7eb">25</td><td style="padding:6px 8px;border:1px solid #e5e7eb">₹10,000</td><td style="padding:6px 8px;border:1px solid #e5e7eb">₹1,300</td></tr><tr><td style="padding:6px 8px;border:1px solid #e5e7eb">40</td><td style="padding:6px 8px;border:1px solid #e5e7eb">₹20,000</td><td style="padding:6px 8px;border:1px solid #e5e7eb">₹2,500</td></tr><tr><td style="padding:6px 8px;border:1px solid #e5e7eb">60</td><td style="padding:6px 8px;border:1px solid #e5e7eb">₹35,000</td><td style="padding:6px 8px;border:1px solid #e5e7eb">₹4,000</td></tr><tr><td style="padding:6px 8px;border:1px solid #e5e7eb">80</td><td style="padding:6px 8px;border:1px solid #e5e7eb">₹60,000</td><td style="padding:6px 8px;border:1px solid #e5e7eb">₹6,000</td></tr><tr><td style="padding:6px 8px;border:1px solid #e5e7eb">100</td><td style="padding:6px 8px;border:1px solid #e5e7eb">₹80,000</td><td style="padding:6px 8px;border:1px solid #e5e7eb">₹8,000</td></tr><tr><td style="padding:6px 8px;border:1px solid #e5e7eb">150</td><td style="padding:6px 8px;border:1px solid #e5e7eb">₹1,30,000</td><td style="padding:6px 8px;border:1px solid #e5e7eb">₹13,000</td></tr><tr><td style="padding:6px 8px;border:1px solid #e5e7eb">200</td><td style="padding:6px 8px;border:1px solid #e5e7eb">₹2,20,000</td><td style="padding:6px 8px;border:1px solid #e5e7eb">₹20,000</td></tr><tr><td style="padding:6px 8px;border:1px solid #e5e7eb">500</td><td style="padding:6px 8px;border:1px solid #e5e7eb">₹5,00,000</td><td style="padding:6px 8px;border:1px solid #e5e7eb">₹50,000</td></tr></tbody></table></section>
-<section style="margin-top:24px"><h2 style="font-size:20px;font-weight:700;color:#FF7A00;margin-bottom:8px">Checking a Maanwin Link Safely</h2><p style="color:#374151;line-height:1.6">Verify every character of the address bar, watch for numbered mirror variations (Maan Win 22, 38, 55), confirm HTTPS, and remember that maanwin.cv is strictly an informational reference site with no login or payment forms.</p></section>
+<section style="margin-top:24px"><h2 style="font-size:20px;font-weight:700;color:#FF7A00;margin-bottom:8px">MAANWIN Agent Daily Salary Reference Table</h2><table style="width:100%;border-collapse:collapse;font-size:14px"><thead><tr><th style="text-align:left;padding:8px;border:1px solid #e5e7eb">Team Members</th><th style="text-align:left;padding:8px;border:1px solid #e5e7eb">Min Team Deposit</th><th style="text-align:left;padding:8px;border:1px solid #e5e7eb">Daily Salary Shown</th></tr></thead><tbody><tr><td style="padding:6px 8px;border:1px solid #e5e7eb">10</td><td style="padding:6px 8px;border:1px solid #e5e7eb">₹5,000</td><td style="padding:6px 8px;border:1px solid #e5e7eb">₹600</td></tr><tr><td style="padding:6px 8px;border:1px solid #e5e7eb">25</td><td style="padding:6px 8px;border:1px solid #e5e7eb">₹10,000</td><td style="padding:6px 8px;border:1px solid #e5e7eb">₹1,300</td></tr><tr><td style="padding:6px 8px;border:1px solid #e5e7eb">40</td><td style="padding:6px 8px;border:1px solid #e5e7eb">₹20,000</td><td style="padding:6px 8px;border:1px solid #e5e7eb">₹2,500</td></tr><tr><td style="padding:6px 8px;border:1px solid #e5e7eb">60</td><td style="padding:6px 8px;border:1px solid #e5e7eb">₹35,000</td><td style="padding:6px 8px;border:1px solid #e5e7eb">₹4,000</td></tr><tr><td style="padding:6px 8px;border:1px solid #e5e7eb">80</td><td style="padding:6px 8px;border:1px solid #e5e7eb">₹60,000</td><td style="padding:6px 8px;border:1px solid #e5e7eb">₹6,000</td></tr><tr><td style="padding:6px 8px;border:1px solid #e5e7eb">100</td><td style="padding:6px 8px;border:1px solid #e5e7eb">₹80,000</td><td style="padding:6px 8px;border:1px solid #e5e7eb">₹8,000</td></tr><tr><td style="padding:6px 8px;border:1px solid #e5e7eb">150</td><td style="padding:6px 8px;border:1px solid #e5e7eb">₹1,30,000</td><td style="padding:6px 8px;border:1px solid #e5e7eb">₹13,000</td></tr><tr><td style="padding:6px 8px;border:1px solid #e5e7eb">200</td><td style="padding:6px 8px;border:1px solid #e5e7eb">₹2,20,000</td><td style="padding:6px 8px;border:1px solid #e5e7eb">₹20,000</td></tr><tr><td style="padding:6px 8px;border:1px solid #e5e7eb">500</td><td style="padding:6px 8px;border:1px solid #e5e7eb">₹5,00,000</td><td style="padding:6px 8px;border:1px solid #e5e7eb">₹50,000</td></tr></tbody></table></section>
+<section style="margin-top:24px"><h2 style="font-size:20px;font-weight:700;color:#FF7A00;margin-bottom:8px">Explore All MAANWIN Pages</h2><ul><li><a href="/maanwin-app">MAANWIN App</a></li><li><a href="/features">Game Categories</a></li><li><a href="/guide">Login &amp; Wallet Steps</a></li><li><a href="/faq">FAQs</a></li><li><a href="/responsible-gaming">Responsible Gaming</a></li><li><a href="/about-us">About Us</a></li><li><a href="/contact-us">Contact Us</a></li><li><a href="/terms-and-conditions">Terms &amp; Conditions</a></li><li><a href="/privacy-policy">Privacy Policy</a></li><li><a href="/disclaimer">Disclaimer</a></li><li><a href="/sitemap">HTML Sitemap</a></li></ul></section>
 `;
 
 const HOME_SSG_META: RouteSeoMeta = {
   route: '/',
-  title: 'Maanwin – Maanwin Game 2027: WinGo Color Prediction & App',
+  title: 'MAANWIN – Maanwin Game, WinGo, Login & App Overview',
   description:
-    'Maanwin & Maanwin Game 2027 overview: WinGo color prediction chart, K3, Aviator, Maanwin login, register, APK checks, deposit, withdrawal & gift codes.',
-  h1: 'Maanwin – Maanwin Game 2027',
+    'Explore MAANWIN and Maanwin Game details: WinGo color chart, platform features, login and register steps, deposit and withdrawal info, and APK overview.',
+  h1: 'MAANWIN',
   intro:
-    'Maanwin brings together popular Maanwin Game categories including WinGo, K3, 5D, Aviator, Plinko, Slots, Poker, Fishing, and Sports, alongside Register, Maanwin Login, Maanwin App download, Deposit, Withdraw, Gift Codes, and Refer & Earn.',
+    'What is MAANWIN? MAANWIN (also searched as Maanwin Game or Maan Win) refers to mobile-first gaming categories including WinGo, K3, 5D, Aviator, Plinko, Slots, Poker, Fishing, and Sports.',
   sections: [
     {
-      heading: 'Maanwin Games Hub & Categories',
+      heading: 'MAANWIN Games Hub & Categories',
       text: 'Explore WinGo 30sec, 1Min, 3Min, 5Min, K3, 5D, Aviator, Chicken Road 2, Slots, Plinko, Limbo, Poker, Fishing, and Sports categories.',
     },
     {
-      heading: 'Download & Install Maanwin App',
+      heading: 'Download & Install MAANWIN App',
       text: '4-step Android APK installation overview with permission review tips and mobile browser alternatives.',
     },
     {
-      heading: 'Maanwin Register, Login, Deposit & Withdraw',
-      text: 'Reference screenshots and step-by-step guidance for Maanwin Register, Maanwin Login, Deposit via UPI-QR/Paytm/USDT/ARPay, Add Bank Account, and Withdrawal.',
+      heading: 'MAANWIN Register, Login, Deposit & Withdraw',
+      text: 'Reference screenshots and step-by-step details for Register, Login, Deposit via UPI-QR/Paytm/USDT/ARPay, Add Bank Account, and Withdrawal.',
     },
     {
-      heading: 'How to Play WinGo Game & Colour Chart',
-      text: 'WinGo color chart: Green (1, 3, 7, 9), Red (2, 4, 6, 8), and Violet (0, 5), plus countdown and responsible play notes.',
-    },
-    {
-      heading: 'Refer & Earn, Agent Daily Salary & Gift Code',
-      text: 'Overview of referral link dashboards, agent daily salary tiers, and reward redemption gift codes.',
+      heading: 'Checking a MAANWIN Link Safely',
+      text: 'Verify every character of the address bar, watch for numbered mirror variations (Maan Win 22, 38, 55), confirm HTTPS, and remember that maanwin.cv is strictly an informational reference site.',
     },
   ],
   ogType: 'website',
   schemaType: 'WebPage',
-  breadcrumbs: [{ name: 'Home', path: '/' }],
+  breadcrumbs: [{ name: 'MAANWIN', path: '/' }],
   faqItems: FAQ_SCHEMA_ITEMS,
 };
 
 const ROUTE_SEO_META: RouteSeoMeta[] = [
   {
-    route: '/guide',
-    title: 'Maanwin Login, Register, APK, Deposit & Withdrawal Info',
+    route: '/about-us',
+    title: 'About Us – MAANWIN Site Purpose & Editorial Standards',
     description:
-      'Step-by-step Maanwin overview covering Maanwin login, register, link verification, APK safety checks, deposit and withdrawal menus, and checklists.',
+      'Learn about MAANWIN on maanwin.cv, our editorial approach, how screenshots and safety notes are organized, and our non-affiliation transparency notice.',
+    h1: 'About Us',
+    intro:
+      'MAANWIN on maanwin.cv organizes practical visual details around MAANWIN topics—covering game categories, the WinGo color chart, mobile browser vs APK considerations, login hygiene, and responsible gaming practices.',
+    sections: [
+      {
+        heading: 'Editorial & Transparency Note',
+        text: 'We do not own or operate maanwin.game, nor do we distribute third-party APK packages or process deposits and withdrawals.',
+      },
+    ],
+    ogType: 'website',
+    schemaType: 'AboutPage',
+    breadcrumbs: [
+      { name: 'MAANWIN', path: '/' },
+      { name: 'About Us', path: '/about-us' },
+    ],
+  },
+  {
+    route: '/contact-us',
+    title: 'Contact Us – MAANWIN Feedback & Content Corrections',
+    description:
+      'Contact the MAANWIN website team on maanwin.cv to report outdated details, suggest content updates, or send general feedback about published pages.',
+    h1: 'Contact Us',
+    intro:
+      'Share corrections, suggest new topics, or ask general questions about the MAANWIN information published on maanwin.cv.',
+    sections: [
+      {
+        heading: 'Important Notice',
+        text: 'We cannot assist with account logins, password resets, deposits, or withdrawals on external sites. Never share passwords, OTP codes, or bank details.',
+      },
+    ],
+    ogType: 'website',
+    schemaType: 'ContactPage',
+    breadcrumbs: [
+      { name: 'MAANWIN', path: '/' },
+      { name: 'Contact Us', path: '/contact-us' },
+    ],
+  },
+  {
+    route: '/disclaimer',
+    title: 'Disclaimer – MAANWIN Non-Affiliation & Risk Notice',
+    description:
+      'Read the MAANWIN disclaimer clarifying non-affiliation with maanwin.game, no login or payment services on maanwin.cv, financial risk, and 18+ notices.',
+    h1: 'Disclaimer',
+    intro: 'Non-affiliation notice, financial risk awareness, and 18+ responsible gaming guidelines for maanwin.cv.',
+    sections: [
+      {
+        heading: 'Non-Affiliation Notice',
+        text: 'maanwin.cv is not affiliated with, endorsed by, or operated by maanwin.game or any third-party gaming operator.',
+      },
+      {
+        heading: 'Financial Risk & Local Laws',
+        text: 'Online prediction and quick-play gaming formats carry significant financial risk, and profits are never guaranteed.',
+      },
+    ],
+    ogType: 'website',
+    schemaType: 'WebPage',
+    breadcrumbs: [
+      { name: 'MAANWIN', path: '/' },
+      { name: 'Disclaimer', path: '/disclaimer' },
+    ],
+  },
+  {
+    route: '/terms-and-conditions',
+    title: 'Terms & Conditions – MAANWIN Website Usage Policy',
+    description:
+      'Review the MAANWIN Terms & Conditions covering informational use, acceptable behavior, third-party references, age eligibility (18+), and liability limits.',
+    h1: 'Terms & Conditions',
+    intro:
+      'By accessing or browsing maanwin.cv, you agree to these terms covering informational use, non-affiliation, age eligibility (18+), and external platform liability limits.',
+    sections: [
+      {
+        heading: 'Informational Purpose Only',
+        text: 'This website does not operate real-money games, accept bets, host downloadable APK installers, or process financial transactions.',
+      },
+      {
+        heading: 'Age Eligibility & Legal Compliance',
+        text: 'Content discussing prediction or real-money gaming formats is intended strictly for adults aged 18 years and older.',
+      },
+    ],
+    ogType: 'website',
+    schemaType: 'WebPage',
+    breadcrumbs: [
+      { name: 'MAANWIN', path: '/' },
+      { name: 'Terms & Conditions', path: '/terms-and-conditions' },
+    ],
+  },
+  {
+    route: '/privacy-policy',
+    title: 'Privacy Policy – MAANWIN Data & Cookie Practices',
+    description:
+      'Read the MAANWIN privacy policy on maanwin.cv explaining minimal technical logs, browser-side form validation, localStorage rating data, and privacy.',
+    h1: 'Privacy Policy',
+    intro: 'Overview of minimal technical logging, browser-side validation, and local storage usage on maanwin.cv.',
+    sections: [
+      {
+        heading: 'Information We Do Not Collect',
+        text: 'This website does not request or store passwords, OTP codes, ID documents, or bank/payment details.',
+      },
+    ],
+    ogType: 'website',
+    schemaType: 'WebPage',
+    breadcrumbs: [
+      { name: 'MAANWIN', path: '/' },
+      { name: 'Privacy Policy', path: '/privacy-policy' },
+    ],
+  },
+  {
+    route: '/responsible-gaming',
+    title: 'Responsible Gaming – MAANWIN Safe Play & 18+ Awareness',
+    description:
+      'Learn about MAANWIN responsible gaming principles: spending limits, time control, warning signs to watch for, and 18+ legal awareness before playing.',
+    h1: 'Responsible Gaming',
+    intro:
+      'Online quick-play and prediction formats carry real financial risk and are never guaranteed sources of income. Responsible gaming keeps participation controlled, informed, and strictly 18+.',
+    sections: [
+      {
+        heading: 'Set Spending & Time Limits',
+        text: 'Decide your budget before playing, take regular breaks, never chase losses, and ignore guaranteed-signal channels.',
+      },
+      {
+        heading: 'Common Warning Signs',
+        text: 'Watch for increasing amounts after losses, borrowing money, or losing track of time on fast-timer rounds.',
+      },
+    ],
+    ogType: 'article',
+    schemaType: 'WebPage',
+    breadcrumbs: [
+      { name: 'MAANWIN', path: '/' },
+      { name: 'Responsible Gaming', path: '/responsible-gaming' },
+    ],
+  },
+  {
+    route: '/faq',
+    title: 'MAANWIN FAQ – WinGo, Login, Register, APK & Safety',
+    description:
+      'Find clear answers to common MAANWIN questions covering WinGo color charts, login, registration, APK safety checks, deposit, withdrawal, and links.',
+    h1: 'Frequently Asked Questions',
+    intro:
+      'Clear answers covering MAANWIN, WinGo color charts, login, register, deposit and withdrawal menus, APK checks, and link verification.',
+    sections: FAQ_SCHEMA_ITEMS.map((item) => ({
+      heading: item.question,
+      text: item.answer,
+    })),
+    ogType: 'website',
+    schemaType: 'FAQPage',
+    breadcrumbs: [
+      { name: 'MAANWIN', path: '/' },
+      { name: 'FAQ', path: '/faq' },
+    ],
+    faqItems: FAQ_SCHEMA_ITEMS,
+  },
+  {
+    route: '/sitemap',
+    title: 'MAANWIN Sitemap – All Pages & Section Links',
+    description:
+      'Explore the complete MAANWIN HTML sitemap on maanwin.cv with organized links to core pages, app overview, FAQs, policies, and homepage sections.',
+    h1: 'MAANWIN Sitemap',
+    intro:
+      'Organized directory of every core page, policy page, and section on maanwin.cv.',
+    sections: [
+      {
+        heading: 'Core Pages',
+        text: 'MAANWIN Homepage, MAANWIN App, Game Categories, Login & Wallet Steps, and FAQs.',
+      },
+      {
+        heading: 'Info & Policy Pages',
+        text: 'About Us, Contact Us, Responsible Gaming, Terms & Conditions, Privacy Policy, and Disclaimer.',
+      },
+    ],
+    ogType: 'website',
+    schemaType: 'WebPage',
+    breadcrumbs: [
+      { name: 'MAANWIN', path: '/' },
+      { name: 'Sitemap', path: '/sitemap' },
+    ],
+  },
+  {
+    route: '/maanwin-app',
+    title: 'MAANWIN App – Mobile Browser & Android APK Overview',
+    description:
+      'Review the MAANWIN App reference flow, Android APK permission safety checks, and mobile browser vs APK comparison on maanwin.cv. No APK files hosted.',
+    h1: 'MAANWIN App – Mobile & Android APK Overview',
+    intro:
+      'Reference overview of the MAANWIN App 4-step Android APK flow, permission safety checks, and mobile browser vs APK comparison. No APK installers are hosted here.',
+    sections: [
+      {
+        heading: '4 Safety Checks Before Installing Any Android APK',
+        text: 'Confirm exact source domain, note external APKs bypass Play Store review, review requested permissions carefully, and disable Install unknown apps afterward.',
+      },
+      {
+        heading: 'Mobile Browser vs Android APK',
+        text: 'Compare installation requirements, security sandboxing, updates, device compatibility, and address bar visibility.',
+      },
+    ],
+    ogType: 'article',
+    schemaType: 'TechArticle',
+    breadcrumbs: [
+      { name: 'MAANWIN', path: '/' },
+      { name: 'MAANWIN App', path: '/maanwin-app' },
+    ],
+  },
+  {
+    route: '/guide',
+    title: 'MAANWIN Login, Register, Link & Wallet Steps',
+    description:
+      'Step-by-step MAANWIN overview covering login, register, link verification, APK safety checks, deposit and withdrawal menus, and checklists.',
     h1: 'Maanwin Steps: App, Register, Login, Deposit & Withdraw',
     intro:
-      'Visual step-by-step overview of Maanwin APK installation, Register, Login, Deposit, Withdraw, link verification, and pre-use safety checks.',
+      'Visual step-by-step overview of MAANWIN APK checks, Register, Login, Deposit, Withdraw, link verification, and safety checklists.',
     sections: [
       {
         heading: 'Register & Login Steps',
         text: 'Check domain spelling, use a unique 8–15 character password, and keep OTP codes private.',
       },
       {
-        heading: 'Checking a Maanwin Link Safely',
-        text: 'Inspect every character of any Maanwin link, verify HTTPS, avoid unfamiliar mirror domains, and never enter passwords on suspicious clones.',
-      },
-      {
-        heading: 'Deposit & Withdraw Overview',
-        text: 'Overview of Deposit presets, QR/UTR reference instructions, Add Bank Account, and withdrawal limits.',
+        heading: 'Checking a MAANWIN Link Safely',
+        text: 'Inspect every character of any MAANWIN link, verify HTTPS, avoid unfamiliar mirror domains, and never enter passwords on suspicious clones.',
       },
     ],
     ogType: 'article',
     schemaType: 'TechArticle',
     breadcrumbs: [
-      { name: 'Home', path: '/' },
-      { name: 'Maanwin Steps', path: '/guide' },
+      { name: 'MAANWIN', path: '/' },
+      { name: 'Login & Wallet Steps', path: '/guide' },
     ],
   },
   {
     route: '/features',
-    title: 'Maanwin Game Categories – WinGo, K3, Aviator & Slots',
+    title: 'MAANWIN Game Categories – WinGo, K3, Aviator & Slots',
     description:
-      'Explore Maanwin game categories including WinGo, K3, 5D, Aviator, Slots, Plinko, Limbo, and Poker, plus the WinGo color chart and APK comparison.',
+      'Explore MAANWIN game categories including WinGo, K3, 5D, Aviator, Slots, Plinko, Limbo, and Poker, plus the WinGo color chart and APK comparison.',
     h1: 'Maanwin Game Categories & Visuals',
     intro:
-      'Overview of Maanwin game categories including WinGo, K3, 5D, Aviator, Chicken Road 2, Slots, Plinko, Limbo, and Poker.',
+      'Overview of MAANWIN game categories including WinGo, K3, 5D, Aviator, Chicken Road 2, Slots, Plinko, Limbo, and Poker.',
     sections: [
       {
         heading: 'WinGo Colour & Number Reference Chart',
@@ -179,110 +377,8 @@ const ROUTE_SEO_META: RouteSeoMeta[] = [
     ogType: 'article',
     schemaType: 'TechArticle',
     breadcrumbs: [
-      { name: 'Home', path: '/' },
-      { name: 'Maanwin Games', path: '/features' },
-    ],
-  },
-  {
-    route: '/faq',
-    title: 'Maanwin FAQ – Login, Register, APK, Deposit & Safety',
-    description:
-      'Get clear answers to Maanwin FAQs covering Maanwin login, register, APK checks, deposit and withdrawal basics, WinGo chart, and link verification.',
-    h1: 'Frequently Asked Questions',
-    intro:
-      'Clear answers covering Maanwin Game, WinGo color charts, Maanwin login, register, deposit and withdrawal menus, APK checks, and link verification.',
-    sections: FAQ_SCHEMA_ITEMS.map((item) => ({
-      heading: item.question,
-      text: item.answer,
-    })),
-    ogType: 'website',
-    schemaType: 'FAQPage',
-    breadcrumbs: [
-      { name: 'Home', path: '/' },
-      { name: 'FAQ', path: '/faq' },
-    ],
-    faqItems: FAQ_SCHEMA_ITEMS,
-  },
-  {
-    route: '/about',
-    title: 'About Maanwin – Editorial Standards & Site Overview',
-    description:
-      'Learn how Maanwin organizes clear visual references for Maanwin game formats, WinGo color charts, safety checklists, and responsible gaming notices.',
-    h1: 'About Us',
-    intro:
-      'How this site organizes Maanwin game categories, WinGo color charts, APK considerations, login hygiene, and responsible gaming practices.',
-    sections: [
-      {
-        heading: 'Editorial Standards',
-        text: 'Organized screenshots, clear navigation, transparent reference notice, and responsible play reminders.',
-      },
-    ],
-    ogType: 'website',
-    schemaType: 'AboutPage',
-    breadcrumbs: [
-      { name: 'Home', path: '/' },
-      { name: 'About Us', path: '/about' },
-    ],
-  },
-  {
-    route: '/contact',
-    title: 'Contact Maanwin – Corrections & General Inquiries',
-    description:
-      'Contact the Maanwin site team to report outdated details, suggest content corrections, or send general inquiries regarding published reference pages.',
-    h1: 'Contact Us',
-    intro:
-      'Share corrections, suggest new topics, or ask general questions about the information published on this site.',
-    sections: [
-      {
-        heading: 'Important Notice',
-        text: 'We do not handle external logins, password resets, deposits, or withdrawals.',
-      },
-    ],
-    ogType: 'website',
-    schemaType: 'ContactPage',
-    breadcrumbs: [
-      { name: 'Home', path: '/' },
-      { name: 'Contact Us', path: '/contact' },
-    ],
-  },
-  {
-    route: '/privacy-policy',
-    title: 'Privacy Policy – Maanwin Data & Cookie Practices',
-    description:
-      'Read the Maanwin privacy policy explaining minimal technical logs, browser-side form validation, localStorage rating data, and third-party site notices.',
-    h1: 'Privacy Policy',
-    intro: 'Overview of minimal technical logging, browser-side validation, and local storage usage.',
-    sections: [
-      {
-        heading: 'Data Minimization',
-        text: 'This website does not collect passwords, OTP codes, ID documents, or payment details.',
-      },
-    ],
-    ogType: 'website',
-    schemaType: 'WebPage',
-    breadcrumbs: [
-      { name: 'Home', path: '/' },
-      { name: 'Privacy Policy', path: '/privacy-policy' },
-    ],
-  },
-  {
-    route: '/disclaimer',
-    title: 'Disclaimer – Maanwin Non-Affiliation & Risk Notice',
-    description:
-      'Read the Maanwin disclaimer clarifying non-affiliation with maanwin.game, no login or payment services, financial risk notices, and 18+ awareness.',
-    h1: 'Disclaimer',
-    intro: 'Non-affiliation notice, financial risk awareness, and responsible gaming guidelines.',
-    sections: [
-      {
-        heading: 'Non-Affiliation Notice',
-        text: 'maanwin.cv is an informational resource with no official affiliation to maanwin.game or any external operator.',
-      },
-    ],
-    ogType: 'website',
-    schemaType: 'WebPage',
-    breadcrumbs: [
-      { name: 'Home', path: '/' },
-      { name: 'Disclaimer', path: '/disclaimer' },
+      { name: 'MAANWIN', path: '/' },
+      { name: 'Game Categories', path: '/features' },
     ],
   },
 ];
@@ -305,7 +401,7 @@ function buildStaticBodyFallback(meta: RouteSeoMeta): string {
 
   const homeFaqHtml =
     meta.route === '/' && meta.faqItems?.length
-      ? `<section style="margin-top:24px"><h2 style="font-size:20px;font-weight:700;color:#FF7A00;margin-bottom:8px">Frequently Asked Questions (Maanwin FAQ)</h2>${meta.faqItems
+      ? `<section style="margin-top:24px"><h2 style="font-size:20px;font-weight:700;color:#FF7A00;margin-bottom:8px">Frequently Asked Questions (MAANWIN FAQ)</h2>${meta.faqItems
           .map(
             (q) =>
               `<div style="margin-bottom:12px"><h3 style="font-size:16px;font-weight:700;color:#0F172A;margin-bottom:4px">${escapeHtml(q.question)}</h3><p style="color:#374151;line-height:1.5">${escapeHtml(q.answer)}</p></div>`
@@ -315,7 +411,11 @@ function buildStaticBodyFallback(meta: RouteSeoMeta): string {
 
   const extra = meta.route === '/' ? HOME_SSG_EXTRA_HTML : '';
 
-  return `<header style="background:#0B1220;border-bottom:2px solid #FF7A00;padding:16px 24px;color:#fff"><a href="/" style="color:#fff;font-weight:800;font-size:20px;text-decoration:none">Maan.win</a> <nav style="display:inline-flex;gap:18px;margin-left:24px"><a href="/" style="color:#FF9F1C;text-decoration:none">Maanwin Game</a><a href="/features" style="color:#fff;text-decoration:none">Games</a><a href="/guide" style="color:#fff;text-decoration:none">Steps</a><a href="/faq" style="color:#fff;text-decoration:none">FAQ</a><a href="/about" style="color:#fff;text-decoration:none">About Us</a><a href="/contact" style="color:#fff;text-decoration:none">Contact Us</a><a href="/privacy-policy" style="color:#fff;text-decoration:none">Privacy Policy</a></nav></header><main style="max-width:1060px;margin:0 auto;padding:32px 20px;font-family:system-ui,sans-serif"><h1 style="font-size:32px;font-weight:700;color:#111827;margin-bottom:12px">${escapeHtml(meta.h1)}</h1><p style="font-size:16px;color:#374151;line-height:1.6">${escapeHtml(meta.intro)}</p>${extra}${sectionsHtml}${homeFaqHtml}</main>`;
+  const headerNav = `<header style="background:#0B1220;border-bottom:2px solid #FF7A00;padding:16px 24px;color:#fff"><a href="/" style="color:#fff;font-weight:800;font-size:20px;text-decoration:none">Maan.win</a> <nav style="display:inline-flex;flex-wrap:wrap;gap:14px;margin-left:20px"><a href="/" style="color:#FF9F1C;text-decoration:none">MAANWIN</a><a href="/maanwin-app" style="color:#fff;text-decoration:none">MAANWIN App</a><a href="/about-us" style="color:#fff;text-decoration:none">About Us</a><a href="/contact-us" style="color:#fff;text-decoration:none">Contact Us</a><a href="/responsible-gaming" style="color:#fff;text-decoration:none">Responsible Gaming</a><a href="/faq" style="color:#fff;text-decoration:none">FAQ</a><a href="/sitemap" style="color:#fff;text-decoration:none">Sitemap</a></nav></header>`;
+
+  const footerNav = `<footer style="background:#0B1220;border-top:2px solid #FF7A00;padding:24px;margin-top:40px;color:#d1d5db;font-size:13px"><nav style="display:flex;flex-wrap:wrap;gap:14px;max-width:1060px;margin:0 auto"><a href="/" style="color:#FF9F1C;text-decoration:none">MAANWIN</a><a href="/maanwin-app" style="color:#fff;text-decoration:none">MAANWIN App</a><a href="/features" style="color:#fff;text-decoration:none">Games</a><a href="/guide" style="color:#fff;text-decoration:none">Steps</a><a href="/faq" style="color:#fff;text-decoration:none">FAQ</a><a href="/about-us" style="color:#fff;text-decoration:none">About Us</a><a href="/contact-us" style="color:#fff;text-decoration:none">Contact Us</a><a href="/responsible-gaming" style="color:#fff;text-decoration:none">Responsible Gaming</a><a href="/terms-and-conditions" style="color:#fff;text-decoration:none">Terms &amp; Conditions</a><a href="/privacy-policy" style="color:#fff;text-decoration:none">Privacy Policy</a><a href="/disclaimer" style="color:#fff;text-decoration:none">Disclaimer</a><a href="/sitemap" style="color:#fff;text-decoration:none">Sitemap</a></nav></footer>`;
+
+  return `${headerNav}<main style="max-width:1060px;margin:0 auto;padding:32px 20px;font-family:system-ui,sans-serif"><h1 style="font-size:32px;font-weight:700;color:#111827;margin-bottom:12px">${escapeHtml(meta.h1)}</h1><p style="font-size:16px;color:#374151;line-height:1.6">${escapeHtml(meta.intro)}</p>${extra}${sectionsHtml}${homeFaqHtml}</main>${footerNav}`;
 }
 
 function buildRouteHtml(baseHtml: string, meta: RouteSeoMeta): string {
@@ -330,7 +430,7 @@ function buildRouteHtml(baseHtml: string, meta: RouteSeoMeta): string {
       url: `${SITE_ORIGIN}/`,
       name: SITE_NAME,
       description:
-        'Visual overview of Maanwin and Maanwin Game categories, WinGo color chart, APK checks, login workflow, and responsible gaming tips.',
+        'Informational website covering MAANWIN and Maanwin Game categories, WinGo color chart, APK checks, login workflow, and responsible gaming.',
       inLanguage: 'en',
     },
     {
@@ -370,13 +470,15 @@ function buildRouteHtml(baseHtml: string, meta: RouteSeoMeta): string {
       publisher: { '@id': `${SITE_ORIGIN}/#organization` },
       mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
     });
-    if (meta.route === '/guide') {
+    if (meta.route === '/guide' || meta.route === '/maanwin-app') {
       schemaGraph.push({
         '@type': 'HowTo',
         '@id': `${canonical}#howto`,
-        name: 'How to Verify a Maanwin Link, Login Screen & Android APK Safely',
-        description:
-          'Practical steps for checking a Maanwin link, protecting login credentials, reviewing Android APK permissions, and checking wallet limits.',
+        name:
+          meta.route === '/maanwin-app'
+            ? 'How to Check an Android APK Safely Before Installing'
+            : 'How to Verify a MAANWIN Link, Login Screen & Android APK Safely',
+        description: meta.description,
         step: [
           {
             '@type': 'HowToStep',
@@ -408,7 +510,7 @@ function buildRouteHtml(baseHtml: string, meta: RouteSeoMeta): string {
       schemaGraph.push({
         '@type': 'ItemList',
         '@id': `${canonical}#categories`,
-        name: 'Maanwin Game Categories',
+        name: 'MAANWIN Game Categories',
         itemListElement: GAME_CATEGORY_SCHEMA_ITEMS.map((item, idx) => ({
           '@type': 'ListItem',
           position: idx + 1,
@@ -468,7 +570,7 @@ function buildRouteHtml(baseHtml: string, meta: RouteSeoMeta): string {
       schemaGraph.push({
         '@type': 'ItemList',
         '@id': `${canonical}#categories`,
-        name: 'Maanwin Game Categories',
+        name: 'MAANWIN Game Categories',
         itemListElement: GAME_CATEGORY_SCHEMA_ITEMS.map((item, idx) => ({
           '@type': 'ListItem',
           position: idx + 1,
@@ -535,13 +637,13 @@ function buildRouteHtml(baseHtml: string, meta: RouteSeoMeta): string {
 }
 
 function buildNotFoundHtml(baseHtml: string): string {
-  const title = 'Page Not Found – Maanwin';
+  const title = 'Page Not Found – MAANWIN';
   const desc =
-    'The requested page could not be found on maanwin.cv. Return to the Maanwin homepage or explore key sections.';
+    'The requested page could not be found on maanwin.cv. Return to the MAANWIN homepage or browse the sitemap.';
   const safeTitle = escapeHtml(title);
   const safeDesc = escapeHtml(desc);
 
-  const fallback = `<header style="background:#0B1220;border-bottom:2px solid #FF7A00;padding:16px 24px;color:#fff"><a href="/" style="color:#fff;font-weight:800;font-size:20px;text-decoration:none">Maan.win</a></header><main style="max-width:720px;margin:0 auto;padding:64px 20px;text-align:center;font-family:system-ui,sans-serif"><p style="font-size:14px;font-weight:700;color:#FF7A00;letter-spacing:0.08em">404</p><h1 style="font-size:32px;font-weight:700;color:#111827;margin:12px 0">Page Not Found</h1><p style="font-size:16px;color:#374151;line-height:1.6;margin-bottom:24px">${safeDesc}</p><nav style="display:inline-flex;flex-wrap:wrap;gap:12px;justify-content:center"><a href="/" style="background:#FF7A00;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:700">Maanwin Home</a><a href="/features" style="background:#0F172A;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:600">Games</a><a href="/guide" style="background:#0F172A;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:600">Platform Steps</a><a href="/faq" style="background:#0F172A;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:600">FAQ</a></nav></main>`;
+  const fallback = `<header style="background:#0B1220;border-bottom:2px solid #FF7A00;padding:16px 24px;color:#fff"><a href="/" style="color:#fff;font-weight:800;font-size:20px;text-decoration:none">Maan.win</a></header><main style="max-width:720px;margin:0 auto;padding:64px 20px;text-align:center;font-family:system-ui,sans-serif"><p style="font-size:14px;font-weight:700;color:#FF7A00;letter-spacing:0.08em">404</p><h1 style="font-size:32px;font-weight:700;color:#111827;margin:12px 0">Page Not Found</h1><p style="font-size:16px;color:#374151;line-height:1.6;margin-bottom:24px">${safeDesc}</p><nav style="display:inline-flex;flex-wrap:wrap;gap:12px;justify-content:center"><a href="/" style="background:#FF7A00;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:700">MAANWIN Home</a><a href="/maanwin-app" style="background:#0F172A;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:600">MAANWIN App</a><a href="/faq" style="background:#0F172A;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:600">FAQ</a><a href="/sitemap" style="background:#0F172A;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:600">Sitemap</a></nav></main>`;
 
   return baseHtml
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${safeTitle}</title>`)
@@ -594,7 +696,7 @@ export default defineConfig(() => {
         },
       },
       // True SSG pre-rendering: writes semantic HTML inside #root + unique SEO tags
-      // and JSON-LD schema for Home (dist/index.html), all 7 inner routes, and dist/404.html.
+      // and JSON-LD schema for Home (dist/index.html), all 11 inner routes, and dist/404.html.
       {
         name: 'generate-ssg-route-html',
         apply: 'build',
@@ -608,7 +710,7 @@ export default defineConfig(() => {
           // Pre-render homepage dist/index.html
           fs.writeFileSync(indexPath, buildRouteHtml(baseHtml, HOME_SSG_META));
 
-          // Pre-render all 7 inner routes
+          // Pre-render all 11 inner routes
           for (const meta of ROUTE_SEO_META) {
             const targetDir = path.join(distDir, meta.route.replace(/^\//, ''));
             fs.mkdirSync(targetDir, { recursive: true });

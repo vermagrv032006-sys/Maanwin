@@ -34,8 +34,10 @@ function setCanonicalLink(href: string) {
 
 export function SeoHead({ path }: SeoHeadProps) {
   useEffect(() => {
-    const seo = PAGE_SEO[path] ?? NOT_FOUND_SEO;
-    const isNotFound = !PAGE_SEO[path];
+    const normalizedPath =
+      path.length > 1 && path.endsWith('/') ? path.replace(/\/+$/, '') : path;
+    const seo = PAGE_SEO[normalizedPath] ?? NOT_FOUND_SEO;
+    const isNotFound = !PAGE_SEO[normalizedPath];
     const canonical = getCanonicalUrl(seo.path);
 
     document.title = seo.title;
