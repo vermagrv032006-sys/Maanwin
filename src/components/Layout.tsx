@@ -1,12 +1,12 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Menu, X } from 'lucide-react';
+import { ArrowRight, Menu, X } from 'lucide-react';
 import { BrandEmblem } from './Graphics';
 import { SeoHead } from './SeoHead';
 
 const HEADER_LINKS = [
-  { to: '/', label: 'MAANWIN', end: true },
-  { to: '/maanwin-app', label: 'MAANWIN App', end: false },
+  { to: '/', label: 'Maanwin', end: true },
+  { to: '/maanwin-app', label: 'Maanwin App', end: false },
   { to: '/about-us', label: 'About Us', end: false },
   { to: '/contact-us', label: 'Contact Us', end: false },
   { to: '/responsible-gaming', label: 'Responsible Gaming', end: false },
@@ -60,20 +60,20 @@ export function Layout({ children }: { children: ReactNode }) {
 
       {/* Dark navy sticky header with signature orange bottom border */}
       <header className="sticky top-0 z-40 border-b-2 border-[#FF7A00] bg-[#0B1220] text-white shadow-md">
-        <div className="mx-auto flex h-16 max-w-[1160px] items-center justify-between gap-6 px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto flex h-16 max-w-[1180px] items-center justify-between gap-3 px-3 sm:gap-5 sm:px-6 lg:px-8">
           <Link
             to="/"
-            className="flex items-center gap-2.5 text-xl font-extrabold tracking-tight text-white whitespace-nowrap shrink-0 font-display"
+            className="flex items-center gap-2 text-lg font-extrabold tracking-tight text-white whitespace-nowrap shrink-0 font-display sm:gap-2.5 sm:text-xl"
           >
-            <BrandEmblem className="h-9 w-9 shrink-0" />
+            <BrandEmblem className="h-8 w-8 shrink-0 sm:h-9 sm:w-9" />
             <span>
-              Maan<span className="text-[#FF7A00]">.win</span>
+              MAAN<span className="text-[#FF7A00]">WIN</span>
             </span>
           </Link>
 
           <nav
             aria-label="Primary navigation"
-            className="hidden lg:flex items-center gap-6 text-sm font-semibold text-gray-100"
+            className="hidden lg:flex items-center gap-5 text-sm font-semibold text-gray-100"
           >
             {HEADER_LINKS.map((item) => (
               <NavLink
@@ -93,16 +93,32 @@ export function Layout({ children }: { children: ReactNode }) {
             ))}
           </nav>
 
-          <button
-            type="button"
-            onClick={() => setMobileMenuOpen((prev) => !prev)}
-            aria-expanded={mobileMenuOpen}
-            aria-controls="mobile-nav-drawer"
-            aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="inline-flex lg:hidden h-11 w-11 items-center justify-center rounded-lg border border-white/15 text-white hover:bg-white/10"
-          >
-            {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
+          <div className="flex items-center gap-2 shrink-0 sm:gap-2.5">
+            <button
+              type="button"
+              onClick={() => {}}
+              className="register-cta-sheen group relative inline-flex min-h-[38px] items-center justify-center gap-1.5 overflow-hidden rounded-lg border border-[#FFD166]/60 bg-gradient-to-r from-[#FF5E00] via-[#FF8C1A] to-[#FF5E00] px-3 py-1.5 font-display text-xs font-extrabold tracking-wide text-white transition-transform duration-150 hover:scale-[1.05] active:scale-[0.97] whitespace-nowrap shrink-0 cursor-pointer sm:min-h-[42px] sm:gap-2 sm:px-4 sm:text-sm"
+            >
+              <span className="relative z-10">Register Now</span>
+              <span className="relative z-10 inline-flex h-5 w-5 items-center justify-center rounded-full bg-white text-[#FF5E00] shadow-xs sm:h-6 sm:w-6">
+                <ArrowRight
+                  className="register-arrow-nudge h-3.5 w-3.5 stroke-[2.75] transition-transform duration-200 group-hover:translate-x-0.5 sm:h-4 sm:w-4"
+                  aria-hidden="true"
+                />
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-nav-drawer"
+              aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              className="inline-flex lg:hidden h-10 w-10 items-center justify-center rounded-lg border border-white/15 text-white hover:bg-white/10"
+            >
+              {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </button>
+          </div>
         </div>
 
         {mobileMenuOpen && (
@@ -159,7 +175,7 @@ export function Layout({ children }: { children: ReactNode }) {
               >
                 <BrandEmblem className="h-8 w-8" />
                 <span>
-                  Maan<span className="text-[#FF9F1C]">.win</span>
+                  MAAN<span className="text-[#FF9F1C]">WIN</span>
                 </span>
               </Link>
               <p className="max-w-sm text-sm leading-relaxed text-gray-400">

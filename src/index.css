@@ -57,19 +57,51 @@
   }
 }
 
+@keyframes btn-glow-pulse {
+  0%,
+  100% {
+    box-shadow:
+      0 6px 20px rgba(255, 122, 0, 0.45),
+      0 0 0 0 rgba(255, 159, 28, 0.55);
+  }
+  50% {
+    box-shadow:
+      0 10px 30px rgba(255, 122, 0, 0.72),
+      0 0 0 6px rgba(255, 159, 28, 0);
+  }
+}
+
+@keyframes arrow-nudge {
+  0%,
+  100% {
+    transform: translateX(0px);
+  }
+  50% {
+    transform: translateX(5px);
+  }
+}
+
+.register-cta-sheen {
+  animation: btn-glow-pulse 2.2s ease-in-out infinite;
+}
+
 .register-cta-sheen::after {
   content: "";
   position: absolute;
   inset: 0;
-  width: 45%;
+  width: 48%;
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(255, 255, 255, 0.38),
+    rgba(255, 255, 255, 0.46),
     transparent
   );
-  animation: btn-sheen 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  animation: btn-sheen 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
   pointer-events: none;
+}
+
+.register-arrow-nudge {
+  animation: arrow-nudge 1.15s ease-in-out infinite;
 }
 
 @keyframes logo-float {

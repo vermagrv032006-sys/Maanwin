@@ -82,18 +82,20 @@ export function HomePage() {
       <ImageLightbox image={lightboxImage} onClose={() => setLightboxImage(null)} />
 
       <div className="mx-auto max-w-[1060px] px-4 py-8 sm:px-6 lg:px-8 lg:py-10 space-y-14">
-        {/* 1. Hero Opening: Focused cleanly on MAANWIN */}
+        {/* 1. Hero Opening: Focused cleanly on Maanwin */}
         <section id="overview" className="scroll-mt-24 space-y-6">
           <h1 className="font-display text-3xl font-bold tracking-tight text-[#111827] sm:text-4xl">
-            MAANWIN
+            Maanwin
           </h1>
 
           <div className="space-y-4 text-sm leading-relaxed text-gray-800 sm:text-[15.5px]">
             <p>
-              <strong className="font-bold text-[#FF7A00]">What is MAANWIN?</strong>{' '}
-              <strong className="font-bold text-[#111827]">MAANWIN</strong> (also searched as{' '}
-              <strong className="font-semibold text-[#111827]">Maanwin Game</strong> or Maan Win)
-              refers to mobile-first gaming categories including{' '}
+              <strong className="font-bold text-[#FF7A00]">What is Maanwin?</strong>{' '}
+              <strong className="font-bold text-[#111827]">Maanwin</strong> (also searched as{' '}
+              <strong className="font-semibold text-[#111827]">MAANWIN</strong>,{' '}
+              <strong className="font-semibold text-[#111827]">Maanwin Game</strong>, or{' '}
+              <strong className="font-semibold text-[#111827]">Maanwin App</strong>) refers to
+              mobile-first gaming categories including{' '}
               <strong className="font-semibold text-[#111827]">
                 WinGo, K3, 5D, Aviator, Plinko, Slots, Poker, Fishing, and Sports
               </strong>
@@ -103,9 +105,9 @@ export function HomePage() {
               On <span className="font-mono text-sm font-semibold">maanwin.cv</span>, you can browse
               clear visual references for{' '}
               <strong className="font-semibold text-[#111827]">Register</strong>,{' '}
-              <strong className="font-bold text-[#FF7A00]">MAANWIN Login</strong>,{' '}
+              <strong className="font-bold text-[#FF7A00]">Maanwin Login</strong>,{' '}
               <strong className="font-semibold text-[#111827]">
-                MAANWIN App &amp; APK safety, How to Play WinGo, Deposit, Withdraw, Gift Codes,
+                Maanwin App &amp; APK safety, How to Play WinGo, Deposit, Withdraw, Gift Codes,
                 and Refer &amp; Earn
               </strong>
               —all organized in one fast, mobile-friendly hub.
@@ -114,7 +116,7 @@ export function HomePage() {
 
           {/* Signature dark-navy-to-orange gradient banner bar */}
           <div className="rounded-xl bg-gradient-to-r from-[#0B1220] via-[#4A2206] to-[#FF7A00] px-5 py-4 text-center font-display text-xl font-extrabold text-white shadow-md sm:text-2xl">
-            MAANWIN · Maanwin Game
+            Maanwin · Maanwin Game · Maanwin App
           </div>
 
           <div className="flex flex-col items-center gap-5 pt-2">
@@ -122,9 +124,15 @@ export function HomePage() {
             <button
               type="button"
               onClick={() => {}}
-              className="register-cta-sheen relative inline-flex min-h-[52px] min-w-[230px] items-center justify-center overflow-hidden rounded-xl bg-gradient-to-r from-[#FF6B00] via-[#FF8C1A] to-[#FF6B00] px-9 py-3 font-display text-lg font-extrabold tracking-wide text-white shadow-[0_12px_28px_rgba(255,122,0,0.42)] transition-transform duration-150 hover:scale-[1.03] hover:shadow-[0_14px_34px_rgba(255,122,0,0.55)] active:scale-[0.98] whitespace-nowrap shrink-0 cursor-pointer"
+              className="register-cta-sheen group relative inline-flex min-h-[56px] min-w-[248px] items-center justify-center gap-3 overflow-hidden rounded-xl border border-[#FFD166]/70 bg-gradient-to-r from-[#FF5E00] via-[#FF8C1A] to-[#FF5E00] px-8 py-3 font-display text-lg font-extrabold tracking-wide text-white transition-transform duration-150 hover:scale-[1.05] active:scale-[0.97] whitespace-nowrap shrink-0 cursor-pointer sm:text-xl"
             >
               <span className="relative z-10">Register Now</span>
+              <span className="relative z-10 inline-flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#FF5E00] shadow-sm">
+                <ArrowRight
+                  className="register-arrow-nudge h-5 w-5 stroke-[2.75] transition-transform duration-200 group-hover:translate-x-1"
+                  aria-hidden="true"
+                />
+              </span>
             </button>
             <div className="flex flex-wrap items-center justify-center gap-2.5">
               {QUICK_JUMP_ITEMS.map((item) => (
