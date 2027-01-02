@@ -1,7 +1,7 @@
 export const SITE_ORIGIN = 'https://maanwin.cv';
-export const SITE_NAME = 'Maanwin';
+export const SITE_NAME = 'MAANWIN';
 export const SITE_LOGO_URL = `${SITE_ORIGIN}/assets/aistudio/maanwin-768x768_ba6b2425.jpeg`;
-export const LAST_MODIFIED = '2026-12-30';
+export const LAST_MODIFIED = '2027-01-01';
 
 export interface BreadcrumbItem {
   name: string;
@@ -25,12 +25,12 @@ export const FAQ_SCHEMA_ITEMS = [
   {
     question: 'What is MAANWIN and Maanwin Game?',
     answer:
-      'MAANWIN (also searched as Maan Win or Maanwin Game) refers to mobile-first online gaming categories featuring quick-play formats such as WinGo color prediction, K3, 5D, Aviator crash rounds, Plinko, Limbo, Slots, Poker, Fishing, and Sports.',
+      'MAANWIN (Maanwin) and Maanwin Game refer to mobile-first online gaming categories featuring quick-play formats such as WinGo color prediction, K3, 5D, Aviator, Plinko, Limbo, Slots, Poker, Fishing, and Sports.',
   },
   {
-    question: 'What game categories are included in MAANWIN?',
+    question: 'What game categories are included in Maanwin Game?',
     answer:
-      'Commonly listed MAANWIN game categories include WinGo (30Sec, 1Min, 3Min, 5Min), K3 and 5D draw formats, Aviator, Chicken Road 2, Slots & Casino, Plinko & Limbo, Poker & Card Games, Fishing, and Sports-themed lobbies.',
+      'Commonly listed Maanwin Game categories include WinGo (30Sec, 1Min, 3Min, 5Min), K3 and 5D draws, Aviator, Slots & Casino, Plinko & Limbo, Poker & Card Games, Fishing, and Sports lobbies.',
   },
   {
     question: 'How does the WinGo color and number chart work?',
@@ -38,19 +38,19 @@ export const FAQ_SCHEMA_ITEMS = [
       'Standard WinGo charts map digits 0 through 9 to three colors: Green corresponds to 1, 3, 7, and 9; Red corresponds to 2, 4, 6, and 8; and Violet corresponds to 0 and 5.',
   },
   {
-    question: 'How do MAANWIN login and registration workflows work?',
+    question: 'How do Maanwin Register and Maanwin Login work?',
     answer:
-      'On external gaming portals, registration typically asks for a mobile number, a unique password (8–15 characters), and confirmation, while MAANWIN login uses those saved credentials. Always check the domain name first and never share OTP codes.',
+      'On external gaming portals, Maanwin Register typically asks for a mobile number, a unique password (8–15 characters), and confirmation, while Maanwin Login uses those saved credentials. Always check the domain name first and never share OTP codes.',
   },
   {
-    question: 'What should I verify when clicking a MAANWIN link?',
+    question: 'What should I verify when opening a Maanwin link?',
     answer:
-      'Numbered variations such as Maan Win 22, Maan Win 38, or Maan Win 55 often appear across mirror sites and search autocomplete. Inspect every character of the URL, confirm HTTPS, and avoid entering passwords on unfamiliar domains.',
+      'Unfamiliar lookalike domains and shortened URLs often appear in search results or forwards. Inspect every character of the URL, confirm HTTPS, and avoid entering Maanwin Login passwords on untrusted sites.',
   },
   {
-    question: 'What should I check before installing a MAANWIN APK on Android?',
+    question: 'What should I check before installing a Maanwin APK on Android?',
     answer:
-      'External APK files bypass standard app store checks. Review requested permissions carefully (decline SMS inbox, contacts, or accessibility access), scan the file with a security tool, and turn off "Install from Unknown Sources" afterward.',
+      'An external Maanwin APK file bypasses standard app store checks. Review requested permissions carefully (decline SMS inbox, contacts, or accessibility access), scan the file with a security tool, and turn off "Install from Unknown Sources" afterward.',
   },
   {
     question: 'How do MAANWIN deposit and withdrawal menus typically work?',
@@ -86,23 +86,23 @@ export const GAME_CATEGORY_SCHEMA_ITEMS = [
 export const PAGE_SEO: Record<string, PageSeo> = {
   '/': {
     path: '/',
-    title: 'Maanwin – Maanwin Game, WinGo, Login & App Overview',
+    title: 'MAANWIN – Maanwin Game, Register, Login & Maanwin APK',
     description:
-      'Explore Maanwin, Maanwin Game, and Maanwin App details: WinGo color chart, login and register steps, deposit and withdrawal info, and APK overview.',
+      'Explore MAANWIN (Maanwin) and Maanwin Game overview: Maanwin Register, Maanwin Login, Maanwin APK checks, WinGo color chart, deposit and withdrawal steps.',
     ogType: 'website',
-    breadcrumbs: [{ name: 'Maanwin', path: '/' }],
+    breadcrumbs: [{ name: 'MAANWIN', path: '/' }],
     changefreq: 'weekly',
     priority: '1.0',
     schemaType: 'WebPage',
   },
   '/about-us': {
     path: '/about-us',
-    title: 'About Us – Maanwin Site Purpose & Editorial Standards',
+    title: 'About Us – MAANWIN Site Purpose & Editorial Standards',
     description:
-      'Learn about Maanwin on maanwin.cv, our editorial approach, how screenshots and safety notes are organized, and our non-affiliation transparency notice.',
+      'Learn about MAANWIN (Maanwin) on maanwin.cv, our editorial approach, how screenshots and safety notes are organized, and our transparency notice.',
     ogType: 'website',
     breadcrumbs: [
-      { name: 'Maanwin', path: '/' },
+      { name: 'MAANWIN', path: '/' },
       { name: 'About Us', path: '/about-us' },
     ],
     changefreq: 'monthly',
@@ -111,12 +111,12 @@ export const PAGE_SEO: Record<string, PageSeo> = {
   },
   '/contact-us': {
     path: '/contact-us',
-    title: 'Contact Us – Maanwin Feedback & Content Corrections',
+    title: 'Contact Us – MAANWIN Feedback & Content Corrections',
     description:
-      'Contact the Maanwin website team on maanwin.cv to report outdated details, suggest content updates, or send general feedback about published pages.',
+      'Contact the MAANWIN (Maanwin) website team on maanwin.cv to report outdated details, suggest content updates, or send feedback about published pages.',
     ogType: 'website',
     breadcrumbs: [
-      { name: 'Maanwin', path: '/' },
+      { name: 'MAANWIN', path: '/' },
       { name: 'Contact Us', path: '/contact-us' },
     ],
     changefreq: 'monthly',
@@ -125,12 +125,12 @@ export const PAGE_SEO: Record<string, PageSeo> = {
   },
   '/disclaimer': {
     path: '/disclaimer',
-    title: 'Disclaimer – Maanwin Non-Affiliation & Risk Notice',
+    title: 'Disclaimer – MAANWIN Non-Affiliation & Risk Notice',
     description:
-      'Read the Maanwin disclaimer clarifying non-affiliation with maanwin.game, no login or payment services on maanwin.cv, financial risk, and 18+ notices.',
+      'Read the MAANWIN disclaimer on maanwin.cv clarifying independent informational status, no login or payment services hosted, financial risk, and 18+ rules.',
     ogType: 'website',
     breadcrumbs: [
-      { name: 'Maanwin', path: '/' },
+      { name: 'MAANWIN', path: '/' },
       { name: 'Disclaimer', path: '/disclaimer' },
     ],
     changefreq: 'yearly',
@@ -139,12 +139,12 @@ export const PAGE_SEO: Record<string, PageSeo> = {
   },
   '/terms-and-conditions': {
     path: '/terms-and-conditions',
-    title: 'Terms & Conditions – Maanwin Website Usage Policy',
+    title: 'Terms & Conditions – MAANWIN Website Usage Policy',
     description:
-      'Review the Maanwin Terms & Conditions covering informational use, acceptable behavior, third-party references, age eligibility (18+), and liability limits.',
+      'Review the MAANWIN Terms & Conditions on maanwin.cv covering informational use, acceptable behavior, age eligibility (18+), and liability limits.',
     ogType: 'website',
     breadcrumbs: [
-      { name: 'Maanwin', path: '/' },
+      { name: 'MAANWIN', path: '/' },
       { name: 'Terms & Conditions', path: '/terms-and-conditions' },
     ],
     changefreq: 'yearly',
@@ -153,12 +153,12 @@ export const PAGE_SEO: Record<string, PageSeo> = {
   },
   '/privacy-policy': {
     path: '/privacy-policy',
-    title: 'Privacy Policy – Maanwin Data & Cookie Practices',
+    title: 'Privacy Policy – MAANWIN Data & Cookie Practices',
     description:
-      'Read the Maanwin privacy policy on maanwin.cv explaining minimal technical logs, browser-side form validation, localStorage rating data, and privacy.',
+      'Read the MAANWIN privacy policy on maanwin.cv explaining minimal technical logs, browser-side form validation, localStorage rating data, and privacy.',
     ogType: 'website',
     breadcrumbs: [
-      { name: 'Maanwin', path: '/' },
+      { name: 'MAANWIN', path: '/' },
       { name: 'Privacy Policy', path: '/privacy-policy' },
     ],
     changefreq: 'yearly',
@@ -167,12 +167,12 @@ export const PAGE_SEO: Record<string, PageSeo> = {
   },
   '/responsible-gaming': {
     path: '/responsible-gaming',
-    title: 'Responsible Gaming – Maanwin Safe Play & 18+ Awareness',
+    title: 'Responsible Gaming – MAANWIN Safe Play & 18+ Awareness',
     description:
-      'Learn about Maanwin responsible gaming principles: spending limits, time control, warning signs to watch for, and 18+ legal awareness before playing.',
+      'Learn about MAANWIN responsible gaming principles: spending limits, time control, warning signs to watch for, and 18+ legal awareness before playing.',
     ogType: 'article',
     breadcrumbs: [
-      { name: 'Maanwin', path: '/' },
+      { name: 'MAANWIN', path: '/' },
       { name: 'Responsible Gaming', path: '/responsible-gaming' },
     ],
     changefreq: 'monthly',
@@ -181,12 +181,12 @@ export const PAGE_SEO: Record<string, PageSeo> = {
   },
   '/faq': {
     path: '/faq',
-    title: 'Maanwin FAQ – WinGo, Login, Register, APK & Safety',
+    title: 'MAANWIN FAQ – Game, Register, Login & Maanwin APK',
     description:
-      'Find clear answers to common Maanwin questions covering WinGo color charts, login, registration, APK safety checks, deposit, withdrawal, and links.',
+      'Find answers to common MAANWIN FAQ questions covering Maanwin Game, Maanwin Register, Maanwin Login, Maanwin APK safety checks, WinGo, and wallet menus.',
     ogType: 'website',
     breadcrumbs: [
-      { name: 'Maanwin', path: '/' },
+      { name: 'MAANWIN', path: '/' },
       { name: 'FAQ', path: '/faq' },
     ],
     changefreq: 'monthly',
@@ -196,12 +196,12 @@ export const PAGE_SEO: Record<string, PageSeo> = {
   },
   '/sitemap': {
     path: '/sitemap',
-    title: 'Maanwin Sitemap – All Pages & Section Links',
+    title: 'MAANWIN Sitemap – All Maanwin Pages & Section Links',
     description:
-      'Explore the complete Maanwin HTML sitemap on maanwin.cv with organized links to core pages, app overview, FAQs, policies, and homepage sections.',
+      'Explore the complete MAANWIN HTML sitemap on maanwin.cv with organized links to Maanwin Game, Maanwin Register, Maanwin Login, Maanwin APK, and FAQs.',
     ogType: 'website',
     breadcrumbs: [
-      { name: 'Maanwin', path: '/' },
+      { name: 'MAANWIN', path: '/' },
       { name: 'Sitemap', path: '/sitemap' },
     ],
     changefreq: 'monthly',
@@ -210,13 +210,13 @@ export const PAGE_SEO: Record<string, PageSeo> = {
   },
   '/maanwin-app': {
     path: '/maanwin-app',
-    title: 'Maanwin App – Mobile Browser & Android APK Overview',
+    title: 'Maanwin APK & App – Download, Install & Safety Check',
     description:
-      'Review the Maanwin App reference flow, Android APK permission safety checks, and mobile browser vs APK comparison on maanwin.cv. No APK files hosted.',
+      'Review the Maanwin APK and Maanwin App 4-step Android install overview, permission safety checks, and browser vs APK comparison. No APK files hosted.',
     ogType: 'article',
     breadcrumbs: [
-      { name: 'Maanwin', path: '/' },
-      { name: 'Maanwin App', path: '/maanwin-app' },
+      { name: 'MAANWIN', path: '/' },
+      { name: 'Maanwin APK', path: '/maanwin-app' },
     ],
     changefreq: 'monthly',
     priority: '0.9',
@@ -224,13 +224,13 @@ export const PAGE_SEO: Record<string, PageSeo> = {
   },
   '/guide': {
     path: '/guide',
-    title: 'Maanwin Login, Register, Link & Wallet Steps',
+    title: 'Maanwin Register & Maanwin Login – Wallet & Link Steps',
     description:
-      'Step-by-step Maanwin overview covering login, register, link verification, APK safety checks, deposit and withdrawal menus, and checklists.',
+      'Step-by-step Maanwin Register and Maanwin Login overview covering account fields, deposit, withdrawal, bank binding, APK checks, and link safety.',
     ogType: 'article',
     breadcrumbs: [
-      { name: 'Maanwin', path: '/' },
-      { name: 'Login & Wallet Steps', path: '/guide' },
+      { name: 'MAANWIN', path: '/' },
+      { name: 'Maanwin Register & Login', path: '/guide' },
     ],
     changefreq: 'weekly',
     priority: '0.85',
@@ -238,13 +238,13 @@ export const PAGE_SEO: Record<string, PageSeo> = {
   },
   '/features': {
     path: '/features',
-    title: 'Maanwin Game Categories – WinGo, K3, Aviator & Slots',
+    title: 'Maanwin Game – WinGo, K3, Aviator, Slots & Color Chart',
     description:
-      'Explore Maanwin Game categories including WinGo, K3, 5D, Aviator, Slots, Plinko, Limbo, and Poker, plus the WinGo color chart and APK comparison.',
+      'Explore Maanwin Game categories including WinGo, K3, 5D, Aviator, Slots, Plinko, and Poker alongside the WinGo color chart and browser vs APK table.',
     ogType: 'article',
     breadcrumbs: [
-      { name: 'Maanwin', path: '/' },
-      { name: 'Game Categories', path: '/features' },
+      { name: 'MAANWIN', path: '/' },
+      { name: 'Maanwin Game', path: '/features' },
     ],
     changefreq: 'monthly',
     priority: '0.85',
@@ -281,16 +281,16 @@ export function buildStructuredData(seo: PageSeo): Record<string, unknown> {
       '@id': `${SITE_ORIGIN}/#website`,
       url: `${SITE_ORIGIN}/`,
       name: SITE_NAME,
-      alternateName: ['MAANWIN', 'Maanwin Game', 'Maanwin App', 'Maan Win', 'Manwin'],
+      alternateName: ['Maanwin', 'Maanwin Game', 'Maanwin Register', 'Maanwin Login', 'Maanwin APK'],
       description:
-        'Informational website covering Maanwin, Maanwin Game, and Maanwin App details, WinGo color chart, APK checks, login workflow, and responsible gaming.',
+        'Informational overview of MAANWIN (Maanwin), Maanwin Game, Maanwin Register, Maanwin Login, Maanwin APK safety checks, and WinGo.',
       inLanguage: 'en',
     },
     {
       '@type': 'Organization',
       '@id': `${SITE_ORIGIN}/#organization`,
       name: SITE_NAME,
-      alternateName: ['MAANWIN', 'Maanwin Game', 'Maanwin App', 'Maan Win', 'Manwin'],
+      alternateName: ['Maanwin', 'Maanwin Game', 'Maanwin Register', 'Maanwin Login', 'Maanwin APK'],
       url: `${SITE_ORIGIN}/`,
       logo: {
         '@type': 'ImageObject',
@@ -330,15 +330,15 @@ export function buildStructuredData(seo: PageSeo): Record<string, unknown> {
         '@id': `${canonical}#howto`,
         name:
           seo.path === '/maanwin-app'
-            ? 'How to Check an Android APK Safely Before Installing'
-            : 'How to Verify a MAANWIN Link, Login Screen & Android APK Safely',
+            ? 'How to Check Maanwin APK Safely Before Installing'
+            : 'How to Verify Maanwin Register, Maanwin Login & Maanwin APK Safely',
         description: seo.description,
         step: [
           {
             '@type': 'HowToStep',
             position: 1,
             name: 'Verify the exact domain spelling',
-            text: 'Inspect every character in the address bar and watch for numbered mirror clones such as Maan Win 22, 38, or 55.',
+            text: 'Inspect every character in the address bar and watch for unfamiliar lookalike domains or shortened redirect links.',
           },
           {
             '@type': 'HowToStep',

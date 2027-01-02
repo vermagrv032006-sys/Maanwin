@@ -47,13 +47,13 @@ export function MaanwinAppPage() {
       <div>
         <Breadcrumbs items={PAGE_SEO['/maanwin-app'].breadcrumbs} />
         <h1 className="rounded-lg bg-[#FF7A00] px-5 py-3.5 text-center font-display text-2xl font-extrabold text-white shadow-sm sm:text-3xl">
-          MAANWIN App – Mobile &amp; Android APK Overview
+          Maanwin APK &amp; Maanwin App Overview
         </h1>
         <p className="mt-4 text-sm leading-relaxed text-gray-700 sm:text-base">
-          Many visitors search for <strong>MAANWIN App</strong> or <strong>MAANWIN APK</strong>{' '}
-          to understand how mobile access works across Android phones and web browsers. This page
-          summarizes the reference installation flow, compares mobile browser vs APK usage, and
-          highlights practical safety checks.
+          Visitors searching for <strong>Maanwin APK</strong> or <strong>Maanwin App</strong>{' '}
+          often want to see how mobile access works across Android devices and web browsers. This
+          page summarizes the reference APK flow, compares mobile browser vs APK usage, and lists
+          practical Android safety checks.
         </p>
       </div>
 

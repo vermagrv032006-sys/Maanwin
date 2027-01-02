@@ -3,6 +3,12 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "www.maanwin.cv" }],
+      "destination": "https://maanwin.cv/:path*",
+      "permanent": true
+    },
     { "source": "/about", "destination": "/about-us", "permanent": true },
     { "source": "/contact", "destination": "/contact-us", "permanent": true }
   ],

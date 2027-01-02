@@ -42,12 +42,12 @@ export function GuidePage() {
       <div>
         <Breadcrumbs items={PAGE_SEO['/guide'].breadcrumbs} />
         <h1 className="rounded-lg bg-[#FF7A00] px-5 py-3.5 text-center font-display text-2xl font-extrabold text-white shadow-sm sm:text-3xl">
-          Maanwin Steps: App, Register, Login, Deposit &amp; Withdraw
+          Maanwin Register, Maanwin Login &amp; Wallet Steps
         </h1>
         <p className="mt-4 text-sm leading-relaxed text-gray-700 sm:text-base">
-          Visual step-by-step overview of Maanwin APK installation, Register, Login, Deposit,
-          Withdraw, Refer &amp; Earn, and Gift Code screens—paired with a practical safety
-          checklist.
+          Visual step-by-step overview of <strong>Maanwin Register</strong>,{' '}
+          <strong>Maanwin Login</strong>, <strong>Maanwin APK</strong> checks, Deposit, Withdraw,
+          Refer &amp; Earn, and Gift Code screens—paired with a practical verification checklist.
         </p>
       </div>
 
@@ -149,14 +149,14 @@ export function GuidePage() {
       {/* Maanwin Link Verification */}
       <section id="link-check" className="scroll-mt-24 space-y-4">
         <h2 className="rounded-lg bg-[#0F172A] px-5 py-3 font-display text-xl font-bold text-[#FF9F1C]">
-          Checking a Maanwin Link Safely
+          Checking a Maanwin Login &amp; Register Link Safely
         </h2>
         <div className="rounded-xl border border-gray-200 bg-[#F8F9FB] p-5 space-y-2.5 text-sm leading-relaxed text-gray-700">
           <p>
-            Search queries for <strong className="text-gray-900">maanwin link</strong> often
-            surface mirror domains containing numbers such as 22, 38, or 55 or unfamiliar domain
-            extensions. Always inspect every character in the browser address bar before opening
-            external pages or entering personal information.
+            Search results for <strong className="text-gray-900">Maanwin Login</strong> or{' '}
+            <strong className="text-gray-900">Maanwin Register</strong> can sometimes surface
+            lookalike domains or shortened links. Always inspect every character in the browser
+            address bar before opening external portals or entering account information.
           </p>
           <p>
             Read our{' '}

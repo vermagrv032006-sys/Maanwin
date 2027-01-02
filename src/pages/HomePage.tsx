@@ -82,41 +82,40 @@ export function HomePage() {
       <ImageLightbox image={lightboxImage} onClose={() => setLightboxImage(null)} />
 
       <div className="mx-auto max-w-[1060px] px-4 py-8 sm:px-6 lg:px-8 lg:py-10 space-y-14">
-        {/* 1. Hero Opening: Focused cleanly on Maanwin */}
+        {/* 1. Hero Opening: Focused cleanly on MAANWIN & exact core keywords */}
         <section id="overview" className="scroll-mt-24 space-y-6">
           <h1 className="font-display text-3xl font-bold tracking-tight text-[#111827] sm:text-4xl">
-            Maanwin
+            MAANWIN – Maanwin Game, Register, Login &amp; APK
           </h1>
 
           <div className="space-y-4 text-sm leading-relaxed text-gray-800 sm:text-[15.5px]">
             <p>
-              <strong className="font-bold text-[#FF7A00]">What is Maanwin?</strong>{' '}
-              <strong className="font-bold text-[#111827]">Maanwin</strong> (also searched as{' '}
-              <strong className="font-semibold text-[#111827]">MAANWIN</strong>,{' '}
-              <strong className="font-semibold text-[#111827]">Maanwin Game</strong>, or{' '}
-              <strong className="font-semibold text-[#111827]">Maanwin App</strong>) refers to
-              mobile-first gaming categories including{' '}
+              <strong className="font-bold text-[#FF7A00]">What is MAANWIN?</strong>{' '}
+              <strong className="font-bold text-[#111827]">MAANWIN</strong> (also searched as{' '}
+              <strong className="font-semibold text-[#111827]">Maanwin</strong> or{' '}
+              <strong className="font-semibold text-[#111827]">Maanwin Game</strong>) covers
+              mobile-first online gaming categories including{' '}
               <strong className="font-semibold text-[#111827]">
                 WinGo, K3, 5D, Aviator, Plinko, Slots, Poker, Fishing, and Sports
               </strong>
               .
             </p>
             <p>
-              On <span className="font-mono text-sm font-semibold">maanwin.cv</span>, you can browse
+              On <span className="font-mono text-sm font-semibold">maanwin.cv</span>, you can check
               clear visual references for{' '}
-              <strong className="font-semibold text-[#111827]">Register</strong>,{' '}
+              <strong className="font-semibold text-[#111827]">Maanwin Register</strong>,{' '}
               <strong className="font-bold text-[#FF7A00]">Maanwin Login</strong>,{' '}
               <strong className="font-semibold text-[#111827]">
-                Maanwin App &amp; APK safety, How to Play WinGo, Deposit, Withdraw, Gift Codes,
-                and Refer &amp; Earn
+                Maanwin APK safety, WinGo color chart, Deposit, Withdraw, Gift Codes, and Refer
+                &amp; Earn
               </strong>
-              —all organized in one fast, mobile-friendly hub.
+              —all organized in one fast, mobile-friendly page.
             </p>
           </div>
 
           {/* Signature dark-navy-to-orange gradient banner bar */}
-          <div className="rounded-xl bg-gradient-to-r from-[#0B1220] via-[#4A2206] to-[#FF7A00] px-5 py-4 text-center font-display text-xl font-extrabold text-white shadow-md sm:text-2xl">
-            Maanwin · Maanwin Game · Maanwin App
+          <div className="rounded-xl bg-gradient-to-r from-[#0B1220] via-[#4A2206] to-[#FF7A00] px-5 py-4 text-center font-display text-lg font-extrabold text-white shadow-md sm:text-2xl">
+            MAANWIN · Maanwin Game · Maanwin APK
           </div>
 
           <div className="flex flex-col items-center gap-5 pt-2">
@@ -253,19 +252,19 @@ export function HomePage() {
           </div>
         </section>
 
-        {/* 4. Download & Install Maanwin App */}
+        {/* 4. Download & Install Maanwin APK */}
         <section id="download-app" className="scroll-mt-24 space-y-6">
-          <SectionOrangeBar title="Download & Install Maanwin App" />
+          <SectionOrangeBar title="Maanwin APK & App Download Overview" />
           <p className="text-sm leading-relaxed text-gray-700 sm:text-base">
-            Visual overview of the 4-step Android APK installation process commonly shown for the{' '}
-            <strong className="text-gray-900">Maanwin App</strong>. Always verify the source domain,
-            check app permissions before installing, and switch off &ldquo;Install unknown
-            apps&rdquo; in Android settings right afterward.
+            Visual overview of the 4-step Android installation process commonly shown for{' '}
+            <strong className="text-gray-900">Maanwin APK</strong> and the Maanwin App. Always
+            verify the source domain, review permissions closely, and switch off &ldquo;Install
+            unknown apps&rdquo; in Android settings right afterward.
           </p>
           <ScreenshotCard
             src={MAANWIN_ASSETS.downloadBanner}
-            alt="Download and Install Maanwin App 4-step Android APK banner"
-            caption="4-Step Maanwin Android APK Download & Install Overview"
+            alt="Maanwin APK 4-step Android download and install overview banner"
+            caption="4-Step Maanwin APK Download & Install Overview"
             objectFit="contain"
             maxWidthClass="max-w-4xl"
             onZoom={setLightboxImage}
@@ -275,7 +274,7 @@ export function HomePage() {
               to="/maanwin-app"
               className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-[#FF7A00] px-6 py-2.5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#E66600]"
             >
-              <span>Open MAANWIN App &amp; APK Overview</span>
+              <span>Open Maanwin APK &amp; App Overview</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
@@ -283,7 +282,7 @@ export function HomePage() {
 
         {/* 5. Game Categories on Maanwin */}
         <section id="game-categories" className="scroll-mt-24 space-y-6">
-          <SectionOrangeBar title="Game Categories on Maanwin" />
+          <SectionOrangeBar title="Maanwin Game Categories" />
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {GAME_CATEGORIES.map((category) => (
               <article
@@ -666,12 +665,13 @@ export function HomePage() {
 
         {/* 12. Maanwin Link Safety Check */}
         <section id="link-safety" className="scroll-mt-24 space-y-5">
-          <SectionOrangeBar title="Checking a Maanwin Link Safely" />
+          <SectionOrangeBar title="Checking a Maanwin Login Link Safely" />
           <div className="rounded-xl border border-gray-200 bg-[#F8F9FB] p-5 sm:p-6 space-y-3">
             <p className="text-sm leading-relaxed text-gray-700 sm:text-base">
-              Search results for <strong className="text-[#111827]">maanwin link</strong> often mix
-              lookalike mirror domains and numbered clones. Follow these quick checks before opening
-              any external portal:
+              Search results for <strong className="text-[#111827]">Maanwin Login</strong> or{' '}
+              <strong className="text-[#111827]">Maanwin Register</strong> can sometimes surface
+              lookalike mirror domains. Follow these quick checks before opening any external
+              portal:
             </p>
             <ul className="space-y-2 text-sm text-gray-700">
               {LINK_CHECK_POINTS.map((point) => (

@@ -148,9 +148,9 @@ export const AGENT_SALARY_TIERS: AgentSalaryTier[] = [
 ];
 
 export const LINK_CHECK_POINTS = [
-  'Check every character in the address bar before typing a mobile number or password.',
-  'Be cautious with numbered mirror names such as Maan Win 22, Maan Win 38, or Maan Win 55 in search results or chat forwards.',
-  'Confirm HTTPS is active and never pay third-party chat groups for "working links" or VIP gift codes.',
+  'Check every character in the address bar before entering a mobile number or password for Maanwin Login or Maanwin Register.',
+  'Be cautious with unfamiliar numbered lookalike domains or shortened redirect links in search results or chat forwards.',
+  'Confirm HTTPS is active and never pay third-party chat groups for Maanwin links or VIP gift codes.',
   'Remember that maanwin.cv is strictly an informational reference site and does not host login or payment forms.',
 ];
 

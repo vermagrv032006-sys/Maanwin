@@ -26,11 +26,12 @@ export function FeaturesPage() {
       <div>
         <Breadcrumbs items={PAGE_SEO['/features'].breadcrumbs} />
         <h1 className="rounded-lg bg-[#FF7A00] px-5 py-3.5 text-center font-display text-2xl font-extrabold text-white shadow-sm sm:text-3xl">
-          Maanwin Game Categories &amp; Visuals
+          Maanwin Game Categories &amp; WinGo Chart
         </h1>
         <p className="mt-4 text-sm leading-relaxed text-gray-700 sm:text-base">
-          Browse Maanwin gaming categories including WinGo, K3, 5D, Aviator, Chicken Road 2,
-          Slots, Plinko, Limbo, and Poker alongside hub screenshots and the WinGo color chart.
+          Explore <strong>Maanwin Game</strong> categories including WinGo, K3, 5D, Aviator, Slots,
+          Plinko, Limbo, and Poker alongside hub screenshots, the WinGo color chart, and browser vs
+          Maanwin APK comparison.
         </p>
       </div>
 

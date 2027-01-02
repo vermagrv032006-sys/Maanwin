@@ -25,8 +25,9 @@ export function FaqPage() {
           Frequently Asked Questions
         </h1>
         <p className="mt-4 text-sm leading-relaxed text-gray-700 sm:text-base">
-          Clear answers covering Maan Win Game, WinGo color charts, Maanwin login steps, APK
-          checks, and related search variations.
+          Clear answers covering <strong>MAANWIN</strong>, <strong>Maanwin Game</strong>, WinGo
+          color charts, <strong>Maanwin Register</strong>, <strong>Maanwin Login</strong>, and{' '}
+          <strong>Maanwin APK</strong> safety checks.
         </p>
 
         <div className="mt-5">
